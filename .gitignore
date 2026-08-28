@@ -1,0 +1,21 @@
+.venv/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Generated experiment outputs are reproducible; keep only compact summaries.
+artifacts/
+experiments/*/results/*.jsonl
+experiments/*/results/*.csv
+experiments/*/results/*.html
+
+# External source trees are fetched at pinned revisions by scripts/bootstrap.sh.
+third_party/
+

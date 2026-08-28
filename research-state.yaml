@@ -1,0 +1,66 @@
+project:
+  title: "ADSys: M100-style orchestrated dataflow for autonomous driving"
+  question: "Can an open, source-level mini-tensor dataflow compiler and event simulator reproduce the published M100 UniAD latency values within 10% and explain the speedup mechanistically?"
+  status: active
+  started: "2026-08-28"
+  domain: "computer architecture and autonomous-driving inference"
+
+literature:
+  key_papers:
+    - id: xie2026m100
+      title: "M100: An Orchestrated Dataflow Architecture Powering General AI Computing"
+      authors: "Xie et al."
+      year: 2026
+      relevance: "Primary architecture and calibration source; arXiv:2604.17862v1."
+    - id: hu2023uniad
+      title: "Planning-oriented Autonomous Driving"
+      authors: "Hu et al."
+      year: 2023
+      relevance: "Public UniAD workload and source graph."
+  open_problems:
+    - "M100 RTL, compiler, simulator, clock, detailed unit throughputs, and MindVLA are closed."
+    - "The paper reports final module latencies but no ablation values for mini-tensor scheduling."
+  evidence_gaps:
+    - "Need source-derived ONNX/StableHLO graphs for held-out validation."
+    - "Need measured or inferred vector, data-movement, and synchronization costs."
+
+hypotheses:
+  - id: H1
+    statement: "A cycle-level resource/event model using only disclosed hardware constants plus one global clock calibration can reproduce all six M100 UniAD module latencies within 10%."
+    status: active
+    motivation: "This tests whether the paper's performance follows from its disclosed orchestrated-dataflow mechanisms rather than per-module latency lookup."
+    parent: null
+    priority: high
+  - id: H2
+    statement: "Mini-tensor pipelining, SU counters, DRB multicast, and HBSM residency produce monotonic latency/utilization improvements over sequential execution."
+    status: pending
+    motivation: "This is the central causal mechanism claimed by M100."
+    parent: null
+    priority: high
+  - id: H3
+    statement: "Parameters calibrated on the paper's six perception modules predict uncalibrated UniAD prediction/planning stages within 10% of source-derived roofline estimates."
+    status: pending
+    motivation: "Separates calibration from prediction and guards against table-fitting."
+    parent: null
+    priority: medium
+
+experiments:
+  proxy_metric: "maximum absolute percentage error (MAPE-max) across the six M100 UniAD module latencies in Table III"
+  baseline_value: null
+  best_value: null
+  total_runs: 0
+  trajectory: []
+
+outer_loop:
+  cycle: 0
+  last_direction: null
+  last_reflection: "Bootstrap: implement the disclosed architecture first, then calibrate one global clock/efficiency model and test all six module targets."
+
+workspace:
+  findings: "findings.md"
+  log: "research-log.md"
+  literature_dir: "literature/"
+  experiments_dir: "experiments/"
+  to_human_dir: "to_human/"
+  paper_dir: "paper/"
+
