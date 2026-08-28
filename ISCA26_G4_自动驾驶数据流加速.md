@@ -43,3 +43,41 @@
 - 量化 orchestrated dataflow 对自动驾驶多分支 pipeline 的重叠与利用率收益。
 - 找出感知、BEV、跟踪、地图和规划阶段的计算、内存及通信瓶颈。
 - M100/Thor-U 数据只作有限校准；未参与校准的 workload 才用于预测。
+
+## 开源复现实现与验收
+
+本目录已实现一个不依赖闭源 M100 RTL/编译器/模拟器的源码级替代：
+
+- `src/adsys/frontends/`：ONNX 与文本 StableHLO 解析、shape/算量/访存提取。
+- `src/adsys/graph_profile.py`：按 ONNX node scope 提取 RegNet、FPN、BEVFormer、TempFusion、TrackFormer、MapFormer 子图。
+- `src/adsys/compiler.py`：mini-tensor 分解、双缓冲、space-time mapping、TPB tensor instruction 与 SU counter 降低。
+- `src/adsys/simulator.py`：带因果和资源互斥检查的离散事件模拟；覆盖 CCB、DDR/DMA、cluster 共享 CPU/CSU、TCU、CVU、DTDU、GSDU、SU、TWU/HBSM、Mesh、DRB、ICB。
+- `configs/`：公开值、推导值、推测值和校准值均带 provenance；论文目标延迟与仿真输入分文件保存。
+- `scripts/bootstrap.sh`：自动安装 uv/Python 3.11、依赖，并固定 UniAD v1.0.1 commit `7903eadbcf5a5592b90990c02ab9ff15ba332129`。
+
+公开 UniAD 的 stage-2 配置和 `forward_test` 数据流由源码静态提取；固定输入为 6 路 1024×1536 RGB。`scripts/export_representative_uniad_onnx.py` 生成同尺寸、六命名子图的结构验证图，但不把它冒充训练后的精度模型。论文规模性能实验使用 Table II 算量和公开源码推导的数据/阶段需求。
+
+### 固定配置结果
+
+执行 `./scripts/bootstrap.sh && make test && make paper` 后：
+
+| 阶段 | 论文 M100 | ADSys | 绝对百分比误差 |
+|---|---:|---:|---:|
+| RegNet | 13.10 ms | 13.186 ms | 0.66% |
+| FPN | 4.23 ms | 4.294 ms | 1.51% |
+| BEVFormer | 7.92 ms | 8.441 ms | 6.58% |
+| TempFusion | 4.47 ms | 4.665 ms | 4.35% |
+| TrackFormer | 1.27 ms | 1.318 ms | 3.78% |
+| MapFormer | 1.46 ms | 1.386 ms | 5.07% |
+
+六阶段最大误差 6.58%，平均误差 3.66%；端到端为 31.97 ms / 31.28 FPS，相对论文 30 FPS 的误差为 4.26%，满足 10% 目标。测试共 13 项，覆盖前端、TWU/HBSM、编译映射、四执行模式、事件因果/资源互斥与论文误差门限。
+
+### 机制与实验结论
+
+- Sequential、Pipeline、M100-SU、M100-Full 分别为 38.23、31.99、31.97、31.97 ms；完整编排相对 Sequential 降低 16.4%。
+- SU 消除 0.282 ms 软件同步工作，但多数与计算重叠；DRB 在 256 GB/s 下主要降低流量（24.52→22.69 GiB，7.46%），对 compute-bound 临界路径影响很小。
+- RegNet/FPN/BEVFormer 的主要瓶颈是 TCU；TempFusion/TrackFormer/MapFormer 的主要瓶颈是 CVU。
+- 52 个消融点覆盖 mini-tensor、active cluster、SU、DRB、HBSM 容量/bank、TPB/CCB DMA、Mesh/DRB 和 DDR 带宽。
+- 未用于 Table III 校准的 MotionFormer、OccFormer、Planner 预测值为 2.20、5.00、2.02 ms；九阶段预测为 41.19 ms / 24.28 FPS。由于论文没有对应真值，这些结果只标为预测。
+
+完整可视化见 `to_human/m100_uniad_reproduction.html`；确认性结果、探索性消融和证据边界见 `experiments/h1_vertical_slice/analysis.md`。大体积 event trace 和所有可再生产物由 `make paper` 写入 `artifacts/`。

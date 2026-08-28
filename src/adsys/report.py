@@ -39,7 +39,7 @@ def _timeline(result: dict[str, Any], width: int = 900, row_height: int = 38) ->
     stages = result["stages"]
     offsets = result["stage_offsets_ms"]
     total = result["end_to_end_ms"] or 1.0
-    names = list(stages)
+    names = sorted(stages, key=lambda name: (offsets[name], name))
     height = len(names) * row_height + 38
     plot_x = 150
     plot_width = width - plot_x - 24
@@ -96,6 +96,21 @@ def build_report(
         "</tr>"
         for name, row in target_rows.items()
     )
+    bottleneck_rows = ""
+    for name, stage in sorted(full["stages"].items(), key=lambda item: item[0]):
+        candidates = {
+            unit: value
+            for unit, value in stage["utilization"].items()
+            if unit in {"TCU", "CVU", "DTDU", "GSDU", "CSU", "CCB_DMA", "DDR"}
+        }
+        unit, utilization = max(candidates.items(), key=lambda item: item[1])
+        drb_gib = stage["traffic_bytes"].get("DRB", 0) / 1024**3
+        mesh_gib = stage["traffic_bytes"].get("MESH", 0) / 1024**3
+        bottleneck_rows += (
+            f"<tr><td>{html.escape(name)}</td><td>{unit}</td>"
+            f"<td>{utilization * 100:.1f}%</td><td>{drb_gib:.3f}</td>"
+            f"<td>{mesh_gib:.3f}</td></tr>"
+        )
     mode_values = [(mode, result["end_to_end_ms"]) for mode, result in results["results"].items()]
     mini_values = [
         (f"{row['value']} KiB", float(row["latency_ms"]))
@@ -119,6 +134,7 @@ def build_report(
     </div>
     <h2>Paper calibration</h2><div class="card"><table><thead><tr><th>Stage</th><th>Paper ms</th><th>Simulated ms</th><th>Error</th><th>Gate</th></tr></thead><tbody>{stage_table}</tbody></table></div>
     <h2>End-to-end timeline</h2><div class="card">{_timeline(full)}</div>
+    <h2>Bottlenecks and NoC traffic</h2><div class="card"><table><thead><tr><th>Stage</th><th>Dominant unit</th><th>Utilization</th><th>DRB GiB</th><th>Mesh GiB</th></tr></thead><tbody>{bottleneck_rows}</tbody></table></div>
     <h2>Execution policies</h2><div class="card">{_bars(mode_values)}</div>
     <h2>Mini-tensor sensitivity</h2><div class="card">{_bars(mini_values)}</div>
     <h2>Mechanism</h2><div class="card"><p>The compiler tiles each stage, spatially maps tiles to TPBs, and emits tensor-level ICB instructions. CCB DMA and DRB/mesh deliver streams; TWU-style address generation and banked HBSM feed TCU/CVU/DTDU/GSDU; SU monitor/update events release dependent mini-tensors. The simulator checks causality and per-lane exclusivity for every event.</p><p>Configuration provenance is embedded in <code>{html.escape(str(results_path))}</code>.</p></div>

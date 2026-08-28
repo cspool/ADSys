@@ -41,7 +41,7 @@ def score_cvu_candidate(
         "cvu_ops_per_cycle": candidate,
         "mean_absolute_percentage_error": mean,
         "max_absolute_percentage_error": maximum,
-        "objective": mean + 0.25 * maximum,
+        "objective": maximum + 0.01 * mean,
         "stages": rows,
     }
 

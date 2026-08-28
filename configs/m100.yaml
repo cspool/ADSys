@@ -71,9 +71,9 @@ architecture:
     value: 32
     provenance: inferred
   cvu_ops_per_cycle:
-    value: 112
+    value: 108
     provenance: calibrated
-    note: "One global effective mixed-pipeline throughput fitted jointly across TempFusion, TrackFormer, and MapFormer; not a claimed physical lane count."
+    note: "One global effective mixed-pipeline throughput minimizing worst-case error jointly across TempFusion, TrackFormer, and MapFormer; not a claimed physical lane count."
   cvu_startup_cycles:
     value: 24
     provenance: inferred

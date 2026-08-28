@@ -1,0 +1,1271 @@
+{
+  "hardware": {
+    "active_clusters": 8,
+    "active_tpbs": 32,
+    "clock_ghz": 1.44,
+    "ddr_bandwidth_gbps": 273,
+    "peak_tops": 188.74368
+  },
+  "paper_evaluation": {
+    "m100-full": {
+      "fps_absolute_percentage_error": 4.259792291469703,
+      "max_absolute_percentage_error": 6.576651936026937,
+      "mean_absolute_percentage_error": 3.6564943068424154,
+      "mode": "m100-full",
+      "paper_m100_fps": 30.0,
+      "pass": true,
+      "simulated_fps": 31.27793768744091,
+      "stage_targets": {
+        "BEVFormer": {
+          "absolute_error_ms": 0.5208708333333334,
+          "absolute_percentage_error": 6.576651936026937,
+          "paper_m100_ms": 7.92,
+          "paper_thor_u_ms": 32.83,
+          "simulated_ms": 8.440870833333333,
+          "within_10_percent": true
+        },
+        "FPN": {
+          "absolute_error_ms": 0.06372777777777738,
+          "absolute_percentage_error": 1.5065668505384722,
+          "paper_m100_ms": 4.23,
+          "paper_thor_u_ms": 5.1,
+          "simulated_ms": 4.293727777777778,
+          "within_10_percent": true
+        },
+        "MapFormer": {
+          "absolute_error_ms": 0.07400347222222203,
+          "absolute_percentage_error": 5.068730974124797,
+          "paper_m100_ms": 1.46,
+          "paper_thor_u_ms": 6.14,
+          "simulated_ms": 1.385996527777778,
+          "within_10_percent": true
+        },
+        "RegNet": {
+          "absolute_error_ms": 0.08630069444444466,
+          "absolute_percentage_error": 0.6587839270568295,
+          "paper_m100_ms": 13.1,
+          "paper_thor_u_ms": 57.4,
+          "simulated_ms": 13.186300694444444,
+          "within_10_percent": true
+        },
+        "TempFusion": {
+          "absolute_error_ms": 0.19452152777777787,
+          "absolute_percentage_error": 4.351712030822771,
+          "paper_m100_ms": 4.47,
+          "paper_thor_u_ms": 17.0,
+          "simulated_ms": 4.664521527777778,
+          "within_10_percent": true
+        },
+        "TrackFormer": {
+          "absolute_error_ms": 0.047961805555555515,
+          "absolute_percentage_error": 3.776520122484686,
+          "paper_m100_ms": 1.27,
+          "paper_thor_u_ms": 7.95,
+          "simulated_ms": 1.3179618055555555,
+          "within_10_percent": true
+        }
+      }
+    },
+    "m100-su": {
+      "fps_absolute_percentage_error": 4.259756057801359,
+      "max_absolute_percentage_error": 6.576687008978685,
+      "mean_absolute_percentage_error": 3.656519375138318,
+      "mode": "m100-su",
+      "paper_m100_fps": 30.0,
+      "pass": true,
+      "simulated_fps": 31.277926817340408,
+      "stage_targets": {
+        "BEVFormer": {
+          "absolute_error_ms": 0.5208736111111119,
+          "absolute_percentage_error": 6.576687008978685,
+          "paper_m100_ms": 7.92,
+          "paper_thor_u_ms": 32.83,
+          "simulated_ms": 8.440873611111112,
+          "within_10_percent": true
+        },
+        "FPN": {
+          "absolute_error_ms": 0.06373055555555496,
+          "absolute_percentage_error": 1.5066325190438523,
+          "paper_m100_ms": 4.23,
+          "paper_thor_u_ms": 5.1,
+          "simulated_ms": 4.293730555555555,
+          "within_10_percent": true
+        },
+        "MapFormer": {
+          "absolute_error_ms": 0.07400069444444424,
+          "absolute_percentage_error": 5.068540715372894,
+          "paper_m100_ms": 1.46,
+          "paper_thor_u_ms": 6.14,
+          "simulated_ms": 1.3859993055555557,
+          "within_10_percent": true
+        },
+        "RegNet": {
+          "absolute_error_ms": 0.08630347222222312,
+          "absolute_percentage_error": 0.6588051314673521,
+          "paper_m100_ms": 13.1,
+          "paper_thor_u_ms": 57.4,
+          "simulated_ms": 13.186303472222223,
+          "within_10_percent": true
+        },
+        "TempFusion": {
+          "absolute_error_ms": 0.19452152777777787,
+          "absolute_percentage_error": 4.351712030822771,
+          "paper_m100_ms": 4.47,
+          "paper_thor_u_ms": 17.0,
+          "simulated_ms": 4.664521527777778,
+          "within_10_percent": true
+        },
+        "TrackFormer": {
+          "absolute_error_ms": 0.04796458333333331,
+          "absolute_percentage_error": 3.776738845144355,
+          "paper_m100_ms": 1.27,
+          "paper_thor_u_ms": 7.95,
+          "simulated_ms": 1.3179645833333333,
+          "within_10_percent": true
+        }
+      }
+    },
+    "pipeline": {
+      "fps_absolute_percentage_error": 4.215298210881701,
+      "max_absolute_percentage_error": 6.576687008978685,
+      "mean_absolute_percentage_error": 3.722075787778234,
+      "mode": "pipeline",
+      "paper_m100_fps": 30.0,
+      "pass": true,
+      "simulated_fps": 31.26458946326451,
+      "stage_targets": {
+        "BEVFormer": {
+          "absolute_error_ms": 0.5208736111111119,
+          "absolute_percentage_error": 6.576687008978685,
+          "paper_m100_ms": 7.92,
+          "paper_thor_u_ms": 32.83,
+          "simulated_ms": 8.440873611111112,
+          "within_10_percent": true
+        },
+        "FPN": {
+          "absolute_error_ms": 0.06373055555555496,
+          "absolute_percentage_error": 1.5066325190438523,
+          "paper_m100_ms": 4.23,
+          "paper_thor_u_ms": 5.1,
+          "simulated_ms": 4.293730555555555,
+          "within_10_percent": true
+        },
+        "MapFormer": {
+          "absolute_error_ms": 0.06649305555555562,
+          "absolute_percentage_error": 4.554318873668193,
+          "paper_m100_ms": 1.46,
+          "paper_thor_u_ms": 6.14,
+          "simulated_ms": 1.3935069444444443,
+          "within_10_percent": true
+        },
+        "RegNet": {
+          "absolute_error_ms": 0.08630347222222312,
+          "absolute_percentage_error": 0.6588051314673521,
+          "paper_m100_ms": 13.1,
+          "paper_thor_u_ms": 57.4,
+          "simulated_ms": 13.186303472222223,
+          "within_10_percent": true
+        },
+        "TempFusion": {
+          "absolute_error_ms": 0.200652777777778,
+          "absolute_percentage_error": 4.488876460352976,
+          "paper_m100_ms": 4.47,
+          "paper_thor_u_ms": 17.0,
+          "simulated_ms": 4.670652777777778,
+          "within_10_percent": true
+        },
+        "TrackFormer": {
+          "absolute_error_ms": 0.05774861111111096,
+          "absolute_percentage_error": 4.547134733158343,
+          "paper_m100_ms": 1.27,
+          "paper_thor_u_ms": 7.95,
+          "simulated_ms": 1.327748611111111,
+          "within_10_percent": true
+        }
+      }
+    },
+    "sequential": {
+      "fps_absolute_percentage_error": 12.805736467000711,
+      "max_absolute_percentage_error": 69.4141513560805,
+      "mean_absolute_percentage_error": 30.849002744832088,
+      "mode": "sequential",
+      "paper_m100_fps": 30.0,
+      "pass": false,
+      "simulated_fps": 26.158279059899787,
+      "stage_targets": {
+        "BEVFormer": {
+          "absolute_error_ms": 2.42529861111111,
+          "absolute_percentage_error": 30.62245721099886,
+          "paper_m100_ms": 7.92,
+          "paper_thor_u_ms": 32.83,
+          "simulated_ms": 10.34529861111111,
+          "within_10_percent": false
+        },
+        "FPN": {
+          "absolute_error_ms": 0.4304833333333331,
+          "absolute_percentage_error": 10.176910953506692,
+          "paper_m100_ms": 4.23,
+          "paper_thor_u_ms": 5.1,
+          "simulated_ms": 4.6604833333333335,
+          "within_10_percent": false
+        },
+        "MapFormer": {
+          "absolute_error_ms": 0.7358041666666666,
+          "absolute_percentage_error": 50.39754566210045,
+          "paper_m100_ms": 1.46,
+          "paper_thor_u_ms": 6.14,
+          "simulated_ms": 2.1958041666666666,
+          "within_10_percent": false
+        },
+        "RegNet": {
+          "absolute_error_ms": 0.3207159722222226,
+          "absolute_percentage_error": 2.448213528413913,
+          "paper_m100_ms": 13.1,
+          "paper_thor_u_ms": 57.4,
+          "simulated_ms": 13.420715972222222,
+          "within_10_percent": true
+        },
+        "TempFusion": {
+          "absolute_error_ms": 0.984952777777778,
+          "absolute_percentage_error": 22.034737757892124,
+          "paper_m100_ms": 4.47,
+          "paper_thor_u_ms": 17.0,
+          "simulated_ms": 5.454952777777778,
+          "within_10_percent": false
+        },
+        "TrackFormer": {
+          "absolute_error_ms": 0.8815597222222222,
+          "absolute_percentage_error": 69.4141513560805,
+          "paper_m100_ms": 1.27,
+          "paper_thor_u_ms": 7.95,
+          "simulated_ms": 2.1515597222222222,
+          "within_10_percent": false
+        }
+      }
+    }
+  },
+  "pass": true,
+  "provenance": {
+    "active_clusters": "disclosed",
+    "barrier_cycles": "inferred",
+    "ccb_dma_engines": "disclosed",
+    "ccb_sram_mib": "disclosed",
+    "clock_ghz": "calibrated",
+    "clusters": "disclosed",
+    "cvu_ops_per_cycle": "calibrated",
+    "cvu_startup_cycles": "inferred",
+    "ddr_bandwidth_gbps": "disclosed",
+    "drb_bandwidth_gbps": "disclosed",
+    "drb_hop_cycles": "inferred",
+    "dtdu_bytes_per_cycle": "inferred",
+    "gsdu_bytes_per_cycle": "inferred",
+    "gsdu_startup_cycles": "inferred",
+    "hbsm_bank_bytes_per_cycle": "disclosed",
+    "hbsm_banks": "disclosed",
+    "hbsm_interleave_bytes": "disclosed",
+    "hbsm_latency_cycles": "disclosed",
+    "hbsm_mib_per_tpb": "disclosed",
+    "hbsm_requester_ports": "disclosed",
+    "icb_bits_per_cycle": "disclosed",
+    "instruction_bits": "inferred",
+    "mesh_bandwidth_gbps": "disclosed",
+    "mesh_hop_cycles": "inferred",
+    "software_sync_cycles": "inferred",
+    "su_update_cycles": "inferred",
+    "tcu_columns": "disclosed",
+    "tcu_dot_width": "disclosed",
+    "tcu_ops_per_cycle": "derived",
+    "tcu_rows": "disclosed",
+    "tcu_startup_cycles": "inferred",
+    "tpb_per_cluster": "disclosed"
+  },
+  "results": {
+    "m100-full": {
+      "critical_path": [
+        "RegNet",
+        "FPN",
+        "BEVFormer",
+        "TempFusion",
+        "MapFormer"
+      ],
+      "end_to_end_ms": 31.971417361111115,
+      "fps": 31.27793768744091,
+      "mode": "m100-full",
+      "stage_offsets_ms": {
+        "BEVFormer": 17.480028472222223,
+        "FPN": 13.186300694444444,
+        "MapFormer": 30.585420833333337,
+        "RegNet": 0.0,
+        "TempFusion": 25.920899305555558,
+        "TrackFormer": 30.585420833333337
+      },
+      "stages": {
+        "BEVFormer": {
+          "event_count": 32384,
+          "latency_cycles": 12154854,
+          "latency_ms": 8.440870833333333,
+          "mode": "m100-full",
+          "software_sync_overhead_cycles": 0,
+          "stage": "BEVFormer",
+          "sync_wait_cycles": 9141759802,
+          "tile_count": 640,
+          "traffic_bytes": {
+            "CCB_DMA": 354733261,
+            "COMPLETE": 0,
+            "CVU": 0,
+            "DDR": 354733261,
+            "DRB": 179516211,
+            "GSDU": 67109120,
+            "HBSM_READ": 2013265920,
+            "HBSM_WRITE": 1718721280,
+            "ICB": 0,
+            "SU": 0,
+            "SU_WAIT": 0,
+            "TCU": 0,
+            "TWU": 3731987200
+          },
+          "utilization": {
+            "CCB_DMA": 0.15396215372064526,
+            "CVU": 0.18576282364230784,
+            "DDR": 0.15396215372064526,
+            "DRB": 0.08307726279558768,
+            "GSDU": 0.00285482655735725,
+            "HBSM_READ": 0.005054770711355315,
+            "HBSM_WRITE": 0.004315354178668045,
+            "ICB": 0.001010954142271063,
+            "TCU": 0.9372305088979267,
+            "TWU": 0.02498699970672896
+          }
+        },
+        "FPN": {
+          "event_count": 17728,
+          "latency_cycles": 6182968,
+          "latency_ms": 4.293727777777778,
+          "mode": "m100-full",
+          "software_sync_overhead_cycles": 0,
+          "stage": "FPN",
+          "sync_wait_cycles": 1743367744,
+          "tile_count": 512,
+          "traffic_bytes": {
+            "CCB_DMA": 348127232,
+            "COMPLETE": 0,
+            "CVU": 0,
+            "DDR": 348127232,
+            "DRB": 12582912,
+            "DTDU": 268435456,
+            "HBSM_READ": 1073741824,
+            "HBSM_WRITE": 939524096,
+            "ICB": 0,
+            "SU": 0,
+            "SU_WAIT": 0,
+            "TCU": 0,
+            "TWU": 2013265920
+          },
+          "utilization": {
+            "CCB_DMA": 0.29704827843197634,
+            "CVU": 0.04452230708617609,
+            "DDR": 0.29704827843197634,
+            "DRB": 0.011448223571592154,
+            "DTDU": 0.010599440268815883,
+            "HBSM_READ": 0.005299720134407941,
+            "HBSM_WRITE": 0.004637255117606948,
+            "ICB": 0.0013249300336019853,
+            "TCU": 0.9832637011868733,
+            "TWU": 0.026498600672039706
+          }
+        },
+        "MapFormer": {
+          "event_count": 7028,
+          "latency_cycles": 1995835,
+          "latency_ms": 1.385996527777778,
+          "mode": "m100-full",
+          "software_sync_overhead_cycles": 0,
+          "stage": "MapFormer",
+          "sync_wait_cycles": 312055332,
+          "tile_count": 160,
+          "traffic_bytes": {
+            "CCB_DMA": 57776538,
+            "COMPLETE": 0,
+            "CVU": 0,
+            "DDR": 57776538,
+            "DRB": 12582912,
+            "GSDU": 14680160,
+            "HBSM_READ": 419430400,
+            "HBSM_WRITE": 339738720,
+            "ICB": 0,
+            "SU": 0,
+            "SU_WAIT": 0,
+            "TCU": 0,
+            "TWU": 759169120
+          },
+          "utilization": {
+            "CCB_DMA": 0.1527516052178662,
+            "CVU": 0.8981733030464514,
+            "DDR": 0.1527516052178662,
+            "DRB": 0.03546585764855311,
+            "GSDU": 0.004380551069029826,
+            "HBSM_READ": 0.007329549501121801,
+            "HBSM_WRITE": 0.005937006673540505,
+            "ICB": 0.004489349069437103,
+            "TCU": 0.5261242251273992,
+            "TWU": 0.035377483132432816
+          }
+        },
+        "RegNet": {
+          "event_count": 20256,
+          "latency_cycles": 18988273,
+          "latency_ms": 13.186300694444444,
+          "mode": "m100-full",
+          "software_sync_overhead_cycles": 0,
+          "stage": "RegNet",
+          "sync_wait_cycles": 5162581536,
+          "tile_count": 768,
+          "traffic_bytes": {
+            "CCB_DMA": 287309824,
+            "COMPLETE": 0,
+            "CVU": 0,
+            "DDR": 287309824,
+            "DRB": 57671680,
+            "HBSM_READ": 1207959552,
+            "HBSM_WRITE": 1006632960,
+            "ICB": 0,
+            "SU": 0,
+            "SU_WAIT": 0,
+            "TCU": 0,
+            "TWU": 2214592512
+          },
+          "utilization": {
+            "CCB_DMA": 0.0798252689962905,
+            "CVU": 0.009173662080801134,
+            "DDR": 0.0798252689962905,
+            "DRB": 0.01708507140170146,
+            "HBSM_READ": 0.0019414087842533126,
+            "HBSM_WRITE": 0.001617840653544427,
+            "ICB": 0.00032356813070888544,
+            "TCU": 0.9908098540609775,
+            "TWU": 0.009491331834127306
+          }
+        },
+        "TempFusion": {
+          "event_count": 9888,
+          "latency_cycles": 6716911,
+          "latency_ms": 4.664521527777778,
+          "mode": "m100-full",
+          "software_sync_overhead_cycles": 0,
+          "stage": "TempFusion",
+          "sync_wait_cycles": 1473796724,
+          "tile_count": 192,
+          "traffic_bytes": {
+            "CCB_DMA": 123417395,
+            "COMPLETE": 0,
+            "CSU": 0,
+            "CVU": 0,
+            "DDR": 123417395,
+            "DRB": 419430,
+            "DTDU": 100663296,
+            "GSDU": 50331648,
+            "HBSM_READ": 603979776,
+            "HBSM_WRITE": 544315968,
+            "ICB": 0,
+            "SU": 0,
+            "SU_WAIT": 0,
+            "TCU": 0,
+            "TWU": 1148295744
+          },
+          "utilization": {
+            "CCB_DMA": 0.09693347135312647,
+            "CSU": 0.00045735308983549134,
+            "CVU": 0.9793680458174896,
+            "DDR": 0.09693347135312647,
+            "DRB": 0.0003571582234750468,
+            "DTDU": 0.004878432958245241,
+            "GSDU": 0.004992771230704114,
+            "HBSM_READ": 0.0036588247186839307,
+            "HBSM_WRITE": 0.003297497912358821,
+            "ICB": 0.0013720592695064741,
+            "TCU": 0.08632777775379188,
+            "TWU": 0.018550193682780672
+          }
+        },
+        "TrackFormer": {
+          "event_count": 6356,
+          "latency_cycles": 1897865,
+          "latency_ms": 1.3179618055555555,
+          "mode": "m100-full",
+          "software_sync_overhead_cycles": 0,
+          "stage": "TrackFormer",
+          "sync_wait_cycles": 268392261,
+          "tile_count": 144,
+          "traffic_bytes": {
+            "CCB_DMA": 62495130,
+            "COMPLETE": 0,
+            "CVU": 0,
+            "DDR": 62495130,
+            "DRB": 17825792,
+            "GSDU": 12583008,
+            "HBSM_READ": 377487360,
+            "HBSM_WRITE": 305660016,
+            "ICB": 0,
+            "SU": 0,
+            "SU_WAIT": 0,
+            "TCU": 0,
+            "TWU": 683147376
+          },
+          "utilization": {
+            "CCB_DMA": 0.17372494882407336,
+            "CVU": 0.8225525600006925,
+            "DDR": 0.17372494882407336,
+            "DRB": 0.052846751481269744,
+            "GSDU": 0.003961744983366647,
+            "HBSM_READ": 0.006937118438726825,
+            "HBSM_WRITE": 0.005617440048234652,
+            "ICB": 0.004721094493022423,
+            "TCU": 0.4962044944488374,
+            "TWU": 0.03347882263189727
+          }
+        }
+      },
+      "workload": "uniad-m100-paper-vertical-slice"
+    },
+    "m100-su": {
+      "critical_path": [
+        "RegNet",
+        "FPN",
+        "BEVFormer",
+        "TempFusion",
+        "MapFormer"
+      ],
+      "end_to_end_ms": 31.971428472222218,
+      "fps": 31.277926817340408,
+      "mode": "m100-su",
+      "stage_offsets_ms": {
+        "BEVFormer": 17.480034027777776,
+        "FPN": 13.186303472222223,
+        "MapFormer": 30.585429166666664,
+        "RegNet": 0.0,
+        "TempFusion": 25.920907638888888,
+        "TrackFormer": 30.585429166666664
+      },
+      "stages": {
+        "BEVFormer": {
+          "event_count": 32832,
+          "latency_cycles": 12154858,
+          "latency_ms": 8.440873611111112,
+          "mode": "m100-su",
+          "software_sync_overhead_cycles": 0,
+          "stage": "BEVFormer",
+          "sync_wait_cycles": 9141763482,
+          "tile_count": 640,
+          "traffic_bytes": {
+            "CCB_DMA": 354733261,
+            "COMPLETE": 0,
+            "CVU": 0,
+            "DDR": 354733261,
+            "GSDU": 67109120,
+            "HBSM_READ": 2013265920,
+            "HBSM_WRITE": 1718721280,
+            "ICB": 0,
+            "MESH": 1436129688,
+            "SU": 0,
+            "SU_WAIT": 0,
+            "TCU": 0,
+            "TWU": 3731987200
+          },
+          "utilization": {
+            "CCB_DMA": 0.1539621030537749,
+            "CVU": 0.18576276251026544,
+            "DDR": 0.1539621030537749,
+            "GSDU": 0.002854825617872294,
+            "HBSM_READ": 0.0050547690478983795,
+            "HBSM_WRITE": 0.004315352758543127,
+            "ICB": 0.0010109538095796758,
+            "MESH": 0.08307723545597982,
+            "TCU": 0.937230200467994,
+            "TWU": 0.024986991483844017
+          }
+        },
+        "FPN": {
+          "event_count": 18176,
+          "latency_cycles": 6182972,
+          "latency_ms": 4.293730555555555,
+          "mode": "m100-su",
+          "software_sync_overhead_cycles": 0,
+          "stage": "FPN",
+          "sync_wait_cycles": 1743370816,
+          "tile_count": 512,
+          "traffic_bytes": {
+            "CCB_DMA": 348127232,
+            "COMPLETE": 0,
+            "CVU": 0,
+            "DDR": 348127232,
+            "DTDU": 268435456,
+            "HBSM_READ": 1073741824,
+            "HBSM_WRITE": 939524096,
+            "ICB": 0,
+            "MESH": 100663296,
+            "SU": 0,
+            "SU_WAIT": 0,
+            "TCU": 0,
+            "TWU": 2013265920
+          },
+          "utilization": {
+            "CCB_DMA": 0.29704808626013507,
+            "CVU": 0.044522278283000476,
+            "DDR": 0.29704808626013507,
+            "DTDU": 0.010599433411634405,
+            "HBSM_READ": 0.005299716705817203,
+            "HBSM_WRITE": 0.004637252117590052,
+            "ICB": 0.0013249291764543007,
+            "MESH": 0.01144821616530044,
+            "TCU": 0.9832630650761478,
+            "TWU": 0.026498583529086014
+          }
+        },
+        "MapFormer": {
+          "event_count": 7420,
+          "latency_cycles": 1995839,
+          "latency_ms": 1.3859993055555557,
+          "mode": "m100-su",
+          "software_sync_overhead_cycles": 0,
+          "stage": "MapFormer",
+          "sync_wait_cycles": 312057612,
+          "tile_count": 160,
+          "traffic_bytes": {
+            "CCB_DMA": 57776538,
+            "COMPLETE": 0,
+            "CVU": 0,
+            "DDR": 57776538,
+            "GSDU": 14680160,
+            "HBSM_READ": 419430400,
+            "HBSM_WRITE": 339738720,
+            "ICB": 0,
+            "MESH": 100663296,
+            "SU": 0,
+            "SU_WAIT": 0,
+            "TCU": 0,
+            "TWU": 759169120
+          },
+          "utilization": {
+            "CCB_DMA": 0.15275129907773122,
+            "CVU": 0.8981715029547546,
+            "DDR": 0.15275129907773122,
+            "GSDU": 0.004380542289662214,
+            "HBSM_READ": 0.007329534811460959,
+            "HBSM_WRITE": 0.0059369947747717694,
+            "ICB": 0.004489340072019838,
+            "MESH": 0.035465786568956714,
+            "TCU": 0.526123170685182,
+            "TWU": 0.03537741222995394
+          }
+        },
+        "RegNet": {
+          "event_count": 20704,
+          "latency_cycles": 18988277,
+          "latency_ms": 13.186303472222223,
+          "mode": "m100-su",
+          "software_sync_overhead_cycles": 0,
+          "stage": "RegNet",
+          "sync_wait_cycles": 5162587680,
+          "tile_count": 768,
+          "traffic_bytes": {
+            "CCB_DMA": 287309824,
+            "COMPLETE": 0,
+            "CVU": 0,
+            "DDR": 287309824,
+            "HBSM_READ": 1207959552,
+            "HBSM_WRITE": 1006632960,
+            "ICB": 0,
+            "MESH": 461373440,
+            "SU": 0,
+            "SU_WAIT": 0,
+            "TCU": 0,
+            "TWU": 2214592512
+          },
+          "utilization": {
+            "CCB_DMA": 0.07982525218059543,
+            "CVU": 0.009173660148311509,
+            "DDR": 0.07982525218059543,
+            "HBSM_READ": 0.0019414083752833393,
+            "HBSM_WRITE": 0.001617840312736116,
+            "ICB": 0.0003235680625472232,
+            "MESH": 0.017085067802623692,
+            "TCU": 0.9908096453406489,
+            "TWU": 0.009491329834718547
+          }
+        },
+        "TempFusion": {
+          "event_count": 10224,
+          "latency_cycles": 6716911,
+          "latency_ms": 4.664521527777778,
+          "mode": "m100-su",
+          "software_sync_overhead_cycles": 0,
+          "stage": "TempFusion",
+          "sync_wait_cycles": 1473796820,
+          "tile_count": 192,
+          "traffic_bytes": {
+            "CCB_DMA": 123417395,
+            "COMPLETE": 0,
+            "CSU": 0,
+            "CVU": 0,
+            "DDR": 123417395,
+            "DTDU": 100663296,
+            "GSDU": 50331648,
+            "HBSM_READ": 603979776,
+            "HBSM_WRITE": 544315968,
+            "ICB": 0,
+            "MESH": 3355440,
+            "SU": 0,
+            "SU_WAIT": 0,
+            "TCU": 0,
+            "TWU": 1148295744
+          },
+          "utilization": {
+            "CCB_DMA": 0.09693347135312647,
+            "CSU": 0.00045735308983549134,
+            "CVU": 0.9793680458174896,
+            "DDR": 0.09693347135312647,
+            "DTDU": 0.004878432958245241,
+            "GSDU": 0.004992771230704114,
+            "HBSM_READ": 0.0036588247186839307,
+            "HBSM_WRITE": 0.003297497912358821,
+            "ICB": 0.0013720592695064741,
+            "MESH": 0.0003571582234750468,
+            "TCU": 0.08632777775379188,
+            "TWU": 0.018550193682780672
+          }
+        },
+        "TrackFormer": {
+          "event_count": 6748,
+          "latency_cycles": 1897869,
+          "latency_ms": 1.3179645833333333,
+          "mode": "m100-su",
+          "software_sync_overhead_cycles": 0,
+          "stage": "TrackFormer",
+          "sync_wait_cycles": 268394085,
+          "tile_count": 144,
+          "traffic_bytes": {
+            "CCB_DMA": 62495130,
+            "COMPLETE": 0,
+            "CVU": 0,
+            "DDR": 62495130,
+            "GSDU": 12583008,
+            "HBSM_READ": 377487360,
+            "HBSM_WRITE": 305660016,
+            "ICB": 0,
+            "MESH": 142606336,
+            "SU": 0,
+            "SU_WAIT": 0,
+            "TCU": 0,
+            "TWU": 683147376
+          },
+          "utilization": {
+            "CCB_DMA": 0.1737245826766758,
+            "CVU": 0.8225508263666851,
+            "DDR": 0.1737245826766758,
+            "GSDU": 0.003961736633485842,
+            "HBSM_READ": 0.006937103817868507,
+            "HBSM_WRITE": 0.005617428208766178,
+            "ICB": 0.004721084542716067,
+            "MESH": 0.05284664010002798,
+            "TCU": 0.4962034486348335,
+            "TWU": 0.033478752071025825
+          }
+        }
+      },
+      "workload": "uniad-m100-paper-vertical-slice"
+    },
+    "pipeline": {
+      "critical_path": [
+        "RegNet",
+        "FPN",
+        "BEVFormer",
+        "TempFusion",
+        "MapFormer"
+      ],
+      "end_to_end_ms": 31.98506736111111,
+      "fps": 31.26458946326451,
+      "mode": "pipeline",
+      "stage_offsets_ms": {
+        "BEVFormer": 17.480034027777776,
+        "FPN": 13.186303472222223,
+        "MapFormer": 30.591560416666667,
+        "RegNet": 0.0,
+        "TempFusion": 25.920907638888888,
+        "TrackFormer": 30.591560416666667
+      },
+      "stages": {
+        "BEVFormer": {
+          "event_count": 26832,
+          "latency_cycles": 12154858,
+          "latency_ms": 8.440873611111112,
+          "mode": "pipeline",
+          "software_sync_overhead_cycles": 153600,
+          "stage": "BEVFormer",
+          "sync_wait_cycles": 0,
+          "tile_count": 640,
+          "traffic_bytes": {
+            "CCB_DMA": 354733261,
+            "COMPLETE": 0,
+            "CVU": 0,
+            "DDR": 354733261,
+            "GSDU": 67109120,
+            "HBSM_READ": 2013265920,
+            "HBSM_WRITE": 1718721280,
+            "ICB": 0,
+            "MESH": 1436129688,
+            "SOFTWARE_SYNC": 0,
+            "TCU": 0,
+            "TWU": 3731987200
+          },
+          "utilization": {
+            "CCB_DMA": 0.1539621030537749,
+            "CVU": 0.18576276251026544,
+            "DDR": 0.1539621030537749,
+            "GSDU": 0.002854825617872294,
+            "HBSM_READ": 0.0050547690478983795,
+            "HBSM_WRITE": 0.004315352758543127,
+            "ICB": 0.0010109538095796758,
+            "MESH": 0.08307723545597982,
+            "TCU": 0.937230200467994,
+            "TWU": 0.024986991483844017
+          }
+        },
+        "FPN": {
+          "event_count": 15296,
+          "latency_cycles": 6182972,
+          "latency_ms": 4.293730555555555,
+          "mode": "pipeline",
+          "software_sync_overhead_cycles": 73728,
+          "stage": "FPN",
+          "sync_wait_cycles": 0,
+          "tile_count": 512,
+          "traffic_bytes": {
+            "CCB_DMA": 348127232,
+            "COMPLETE": 0,
+            "CVU": 0,
+            "DDR": 348127232,
+            "DTDU": 268435456,
+            "HBSM_READ": 1073741824,
+            "HBSM_WRITE": 939524096,
+            "ICB": 0,
+            "MESH": 100663296,
+            "SOFTWARE_SYNC": 0,
+            "TCU": 0,
+            "TWU": 2013265920
+          },
+          "utilization": {
+            "CCB_DMA": 0.29704808626013507,
+            "CVU": 0.044522278283000476,
+            "DDR": 0.29704808626013507,
+            "DTDU": 0.010599433411634405,
+            "HBSM_READ": 0.005299716705817203,
+            "HBSM_WRITE": 0.004637252117590052,
+            "ICB": 0.0013249291764543007,
+            "MESH": 0.01144821616530044,
+            "TCU": 0.9832630650761478,
+            "TWU": 0.026498583529086014
+          }
+        },
+        "MapFormer": {
+          "event_count": 6220,
+          "latency_cycles": 2006650,
+          "latency_ms": 1.3935069444444443,
+          "mode": "pipeline",
+          "software_sync_overhead_cycles": 30720,
+          "stage": "MapFormer",
+          "sync_wait_cycles": 0,
+          "tile_count": 160,
+          "traffic_bytes": {
+            "CCB_DMA": 57776538,
+            "COMPLETE": 0,
+            "CVU": 0,
+            "DDR": 57776538,
+            "GSDU": 14680160,
+            "HBSM_READ": 419430400,
+            "HBSM_WRITE": 339738720,
+            "ICB": 0,
+            "MESH": 100663296,
+            "SOFTWARE_SYNC": 0,
+            "TCU": 0,
+            "TWU": 759169120
+          },
+          "utilization": {
+            "CCB_DMA": 0.15192833827523483,
+            "CVU": 0.8933325264922704,
+            "DDR": 0.15192833827523483,
+            "GSDU": 0.004356941740142597,
+            "HBSM_READ": 0.007290046310303953,
+            "HBSM_WRITE": 0.005905008703204702,
+            "ICB": 0.004465153365061172,
+            "MESH": 0.03527471158398326,
+            "TCU": 0.5232886367115057,
+            "TWU": 0.03518681336935641
+          }
+        },
+        "RegNet": {
+          "event_count": 17824,
+          "latency_cycles": 18988277,
+          "latency_ms": 13.186303472222223,
+          "mode": "pipeline",
+          "software_sync_overhead_cycles": 73728,
+          "stage": "RegNet",
+          "sync_wait_cycles": 0,
+          "tile_count": 768,
+          "traffic_bytes": {
+            "CCB_DMA": 287309824,
+            "COMPLETE": 0,
+            "CVU": 0,
+            "DDR": 287309824,
+            "HBSM_READ": 1207959552,
+            "HBSM_WRITE": 1006632960,
+            "ICB": 0,
+            "MESH": 461373440,
+            "SOFTWARE_SYNC": 0,
+            "TCU": 0,
+            "TWU": 2214592512
+          },
+          "utilization": {
+            "CCB_DMA": 0.07982525218059543,
+            "CVU": 0.009173660148311509,
+            "DDR": 0.07982525218059543,
+            "HBSM_READ": 0.0019414083752833393,
+            "HBSM_WRITE": 0.001617840312736116,
+            "ICB": 0.0003235680625472232,
+            "MESH": 0.017085067802623692,
+            "TCU": 0.9908096453406489,
+            "TWU": 0.009491329834718547
+          }
+        },
+        "TempFusion": {
+          "event_count": 8424,
+          "latency_cycles": 6725740,
+          "latency_ms": 4.670652777777778,
+          "mode": "pipeline",
+          "software_sync_overhead_cycles": 46080,
+          "stage": "TempFusion",
+          "sync_wait_cycles": 0,
+          "tile_count": 192,
+          "traffic_bytes": {
+            "CCB_DMA": 123417395,
+            "COMPLETE": 0,
+            "CSU": 0,
+            "CVU": 0,
+            "DDR": 123417395,
+            "DTDU": 100663296,
+            "GSDU": 50331648,
+            "HBSM_READ": 603979776,
+            "HBSM_WRITE": 544315968,
+            "ICB": 0,
+            "MESH": 3355440,
+            "SOFTWARE_SYNC": 0,
+            "TCU": 0,
+            "TWU": 1148295744
+          },
+          "utilization": {
+            "CCB_DMA": 0.09680622503992126,
+            "CSU": 0.0004567527141994784,
+            "CVU": 0.9780824117494877,
+            "DDR": 0.09680622503992126,
+            "DTDU": 0.004872028951461103,
+            "GSDU": 0.004986217130010973,
+            "HBSM_READ": 0.0036540217135958273,
+            "HBSM_WRITE": 0.003293169227475341,
+            "ICB": 0.0013702581425984353,
+            "MESH": 0.000356689375444189,
+            "TCU": 0.086214453725538,
+            "TWU": 0.018525842509523115
+          }
+        },
+        "TrackFormer": {
+          "event_count": 5668,
+          "latency_cycles": 1911958,
+          "latency_ms": 1.327748611111111,
+          "mode": "pipeline",
+          "software_sync_overhead_cycles": 27648,
+          "stage": "TrackFormer",
+          "sync_wait_cycles": 0,
+          "tile_count": 144,
+          "traffic_bytes": {
+            "CCB_DMA": 62495130,
+            "COMPLETE": 0,
+            "CVU": 0,
+            "DDR": 62495130,
+            "GSDU": 12583008,
+            "HBSM_READ": 377487360,
+            "HBSM_WRITE": 305660016,
+            "ICB": 0,
+            "MESH": 142606336,
+            "SOFTWARE_SYNC": 0,
+            "TCU": 0,
+            "TWU": 683147376
+          },
+          "utilization": {
+            "CCB_DMA": 0.1724444260804892,
+            "CVU": 0.8164895433297773,
+            "DDR": 0.1724444260804892,
+            "GSDU": 0.003932543048988076,
+            "HBSM_READ": 0.006885985092619339,
+            "HBSM_WRITE": 0.005576034022265581,
+            "ICB": 0.0046862954102548275,
+            "MESH": 0.05245721924853998,
+            "TCU": 0.4925469821288663,
+            "TWU": 0.03323205097302646
+          }
+        }
+      },
+      "workload": "uniad-m100-paper-vertical-slice"
+    },
+    "sequential": {
+      "critical_path": [
+        "RegNet",
+        "FPN",
+        "BEVFormer",
+        "TempFusion",
+        "TrackFormer",
+        "MapFormer"
+      ],
+      "end_to_end_ms": 38.22881458333334,
+      "fps": 26.158279059899787,
+      "mode": "sequential",
+      "stage_offsets_ms": {
+        "BEVFormer": 18.081199305555558,
+        "FPN": 13.420715972222222,
+        "MapFormer": 36.03301041666667,
+        "RegNet": 0.0,
+        "TempFusion": 28.42649791666667,
+        "TrackFormer": 33.881450694444446
+      },
+      "stages": {
+        "BEVFormer": {
+          "event_count": 29637,
+          "latency_cycles": 14897230,
+          "latency_ms": 10.34529861111111,
+          "mode": "sequential",
+          "software_sync_overhead_cycles": 5120,
+          "stage": "BEVFormer",
+          "sync_wait_cycles": 0,
+          "tile_count": 640,
+          "traffic_bytes": {
+            "BARRIER": 0,
+            "CCB_DMA": 354733261,
+            "COMPLETE": 0,
+            "CVU": 0,
+            "DDR": 354733261,
+            "GSDU": 67109120,
+            "HBSM_READ": 2013265920,
+            "HBSM_WRITE": 1718721280,
+            "ICB": 0,
+            "MESH": 3113851288,
+            "TCU": 0,
+            "TWU": 3731987200
+          },
+          "utilization": {
+            "CCB_DMA": 0.12561982999524074,
+            "CVU": 0.15156643214879545,
+            "DDR": 0.12561982999524074,
+            "GSDU": 0.0023292920898717413,
+            "HBSM_READ": 0.0041242566571100805,
+            "HBSM_WRITE": 0.00352095658051866,
+            "ICB": 0.0008248513314220161,
+            "MESH": 0.1469932329701562,
+            "TCU": 0.7646992091818412,
+            "TWU": 0.02038723530034331
+          }
+        },
+        "FPN": {
+          "event_count": 16643,
+          "latency_cycles": 6711096,
+          "latency_ms": 4.6604833333333335,
+          "mode": "sequential",
+          "software_sync_overhead_cycles": 3072,
+          "stage": "FPN",
+          "sync_wait_cycles": 0,
+          "tile_count": 512,
+          "traffic_bytes": {
+            "BARRIER": 0,
+            "CCB_DMA": 348127232,
+            "COMPLETE": 0,
+            "CVU": 0,
+            "DDR": 348127232,
+            "DTDU": 268435456,
+            "HBSM_READ": 1073741824,
+            "HBSM_WRITE": 939524096,
+            "ICB": 0,
+            "MESH": 905969664,
+            "TCU": 0,
+            "TWU": 2013265920
+          },
+          "utilization": {
+            "CCB_DMA": 0.27367213939422114,
+            "CVU": 0.041018635406198926,
+            "DDR": 0.27367213939422114,
+            "DTDU": 0.009765320001382784,
+            "HBSM_READ": 0.004882660000691392,
+            "HBSM_WRITE": 0.004272327500604968,
+            "ICB": 0.001220665000172848,
+            "MESH": 0.09494484954469434,
+            "TCU": 0.9058860132532749,
+            "TWU": 0.024413300003456963
+          }
+        },
+        "MapFormer": {
+          "event_count": 6784,
+          "latency_cycles": 3161958,
+          "latency_ms": 2.1958041666666666,
+          "mode": "sequential",
+          "software_sync_overhead_cycles": 4096,
+          "stage": "MapFormer",
+          "sync_wait_cycles": 0,
+          "tile_count": 160,
+          "traffic_bytes": {
+            "BARRIER": 0,
+            "CCB_DMA": 57776538,
+            "COMPLETE": 0,
+            "CVU": 0,
+            "DDR": 57776538,
+            "GSDU": 14680160,
+            "HBSM_READ": 419430400,
+            "HBSM_WRITE": 339738720,
+            "ICB": 0,
+            "MESH": 436207616,
+            "TCU": 0,
+            "TWU": 759169120
+          },
+          "utilization": {
+            "CCB_DMA": 0.09641715671112647,
+            "CVU": 0.5669290086350655,
+            "DDR": 0.09641715671112647,
+            "GSDU": 0.002765013685462344,
+            "HBSM_READ": 0.004626428127309543,
+            "HBSM_WRITE": 0.003747451963082911,
+            "ICB": 0.002833687227977095,
+            "MESH": 0.09702342662363005,
+            "TCU": 0.33209079401343816,
+            "TWU": 0.02233034690771321
+          }
+        },
+        "RegNet": {
+          "event_count": 19170,
+          "latency_cycles": 19325831,
+          "latency_ms": 13.420715972222222,
+          "mode": "sequential",
+          "software_sync_overhead_cycles": 2048,
+          "stage": "RegNet",
+          "sync_wait_cycles": 0,
+          "tile_count": 768,
+          "traffic_bytes": {
+            "BARRIER": 0,
+            "CCB_DMA": 287309824,
+            "COMPLETE": 0,
+            "CVU": 0,
+            "DDR": 287309824,
+            "HBSM_READ": 1207959552,
+            "HBSM_WRITE": 1006632960,
+            "ICB": 0,
+            "MESH": 1266679808,
+            "TCU": 0,
+            "TWU": 2214592512
+          },
+          "utilization": {
+            "CCB_DMA": 0.07843098700387062,
+            "CVU": 0.00901342871103447,
+            "DDR": 0.07843098700387062,
+            "HBSM_READ": 0.0019074988288990005,
+            "HBSM_WRITE": 0.0015895823574158337,
+            "ICB": 0.00031791647148316675,
+            "MESH": 0.0460945767351479,
+            "TCU": 0.9735037008240421,
+            "TWU": 0.009325549830172891
+          }
+        },
+        "TempFusion": {
+          "event_count": 9269,
+          "latency_cycles": 7855132,
+          "latency_ms": 5.454952777777778,
+          "mode": "sequential",
+          "software_sync_overhead_cycles": 5120,
+          "stage": "TempFusion",
+          "sync_wait_cycles": 0,
+          "tile_count": 192,
+          "traffic_bytes": {
+            "BARRIER": 0,
+            "CCB_DMA": 123417395,
+            "COMPLETE": 0,
+            "CSU": 0,
+            "CVU": 0,
+            "DDR": 123417395,
+            "DTDU": 100663296,
+            "GSDU": 50331648,
+            "HBSM_READ": 603979776,
+            "HBSM_WRITE": 544315968,
+            "ICB": 0,
+            "MESH": 506671920,
+            "TCU": 0,
+            "TWU": 1148295744
+          },
+          "utilization": {
+            "CCB_DMA": 0.08288765866697084,
+            "CSU": 0.00039108190670761485,
+            "CVU": 0.8374560733034149,
+            "DDR": 0.08288765866697084,
+            "DTDU": 0.004171540338214558,
+            "GSDU": 0.004269310814891462,
+            "HBSM_READ": 0.003128655253660919,
+            "HBSM_WRITE": 0.0028196852707249222,
+            "ICB": 0.0011732457201228444,
+            "MESH": 0.04537148452756746,
+            "TCU": 0.07381874677599307,
+            "TWU": 0.01586224139836224
+          }
+        },
+        "TrackFormer": {
+          "event_count": 6176,
+          "latency_cycles": 3098246,
+          "latency_ms": 2.1515597222222222,
+          "mode": "sequential",
+          "software_sync_overhead_cycles": 4096,
+          "stage": "TrackFormer",
+          "sync_wait_cycles": 0,
+          "tile_count": 144,
+          "traffic_bytes": {
+            "BARRIER": 0,
+            "CCB_DMA": 62495130,
+            "COMPLETE": 0,
+            "CVU": 0,
+            "DDR": 62495130,
+            "GSDU": 12583008,
+            "HBSM_READ": 377487360,
+            "HBSM_WRITE": 305660016,
+            "ICB": 0,
+            "MESH": 444596224,
+            "TCU": 0,
+            "TWU": 683147376
+          },
+          "utilization": {
+            "CCB_DMA": 0.1064171469922014,
+            "CVU": 0.5038637068475887,
+            "DDR": 0.1064171469922014,
+            "GSDU": 0.0024268108932786947,
+            "HBSM_READ": 0.004249408951295115,
+            "HBSM_WRITE": 0.0034410252953260834,
+            "ICB": 0.0028919588696313977,
+            "MESH": 0.10092678244400219,
+            "TCU": 0.30395557449509913,
+            "TWU": 0.02050782465765653
+          }
+        }
+      },
+      "workload": "uniad-m100-paper-vertical-slice"
+    }
+  },
+  "schema_version": 1,
+  "simulation": {
+    "bank_stride_bytes": 96,
+    "max_tiles": 1024,
+    "mini_tensor_kib": 512,
+    "random_seed": 20260828,
+    "tiles_per_tpb_min": 4
+  },
+  "target_source": "M100 paper arXiv:2604.17862v1, Table III",
+  "workload": "uniad-m100-paper-vertical-slice"
+}

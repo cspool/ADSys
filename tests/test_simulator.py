@@ -17,11 +17,27 @@ def test_simulator_emits_all_required_units_and_preserves_invariants() -> None:
     simulator = EventSimulator(hardware, simulation)
     result = simulator.simulate_stage(workload.stage("BEVFormer"), "m100-full")
     units = {event.unit for event in result.events}
-    assert {"CCB_DMA", "ICB", "DRB", "HBSM_READ", "HBSM_WRITE", "TCU", "CVU", "GSDU", "SU"} <= units
+    assert {
+        "CCB_DMA",
+        "DDR",
+        "ICB",
+        "DRB",
+        "HBSM_READ",
+        "HBSM_WRITE",
+        "TWU",
+        "TCU",
+        "CVU",
+        "GSDU",
+        "SU",
+    } <= units
     assert result.latency_ms > 0
     assert result.traffic_bytes["DRB"] > 0
     assert 0 < result.utilization["TCU"] <= 1
     simulator.assert_invariants()
+    temp = EventSimulator(hardware, simulation).simulate_stage(
+        workload.stage("TempFusion"), "m100-full"
+    )
+    assert {"CSU", "DTDU", "GSDU"} <= {event.unit for event in temp.events}
 
 
 def test_full_mode_reduces_latency_and_mesh_replication() -> None:

@@ -1,7 +1,7 @@
 project:
   title: "ADSys: M100-style orchestrated dataflow for autonomous driving"
   question: "Can an open, source-level mini-tensor dataflow compiler and event simulator reproduce the published M100 UniAD latency values within 10% and explain the speedup mechanistically?"
-  status: active
+  status: concluded
   started: "2026-08-28"
   domain: "computer architecture and autonomous-driving inference"
 
@@ -21,40 +21,61 @@ literature:
     - "M100 RTL, compiler, simulator, clock, detailed unit throughputs, and MindVLA are closed."
     - "The paper reports final module latencies but no ablation values for mini-tensor scheduling."
   evidence_gaps:
-    - "Need source-derived ONNX/StableHLO graphs for held-out validation."
-    - "Need measured or inferred vector, data-movement, and synchronization costs."
+    - "No independent M100 measurements exist for MotionFormer, OccFormer, or Planner, so held-out predictions cannot be externally validated."
+    - "The public UniAD accuracy checkpoint/dataset path is not part of the simulator gate; the pinned source/config and structural ONNX graph are the workload evidence."
 
 hypotheses:
   - id: H1
     statement: "A cycle-level resource/event model using only disclosed hardware constants plus one global clock calibration can reproduce all six M100 UniAD module latencies within 10%."
-    status: active
+    status: supported
     motivation: "This tests whether the paper's performance follows from its disclosed orchestrated-dataflow mechanisms rather than per-module latency lookup."
     parent: null
     priority: high
   - id: H2
     statement: "Mini-tensor pipelining, SU counters, DRB multicast, and HBSM residency produce monotonic latency/utilization improvements over sequential execution."
-    status: pending
+    status: supported
     motivation: "This is the central causal mechanism claimed by M100."
     parent: null
     priority: high
   - id: H3
     statement: "Parameters calibrated on the paper's six perception modules predict uncalibrated UniAD prediction/planning stages within 10% of source-derived roofline estimates."
-    status: pending
+    status: inconclusive
     motivation: "Separates calibration from prediction and guards against table-fitting."
     parent: null
     priority: medium
 
 experiments:
   proxy_metric: "maximum absolute percentage error (MAPE-max) across the six M100 UniAD module latencies in Table III"
-  baseline_value: null
-  best_value: null
-  total_runs: 0
-  trajectory: []
+  baseline_value: 19.055
+  best_value: 6.5767
+  total_runs: 57
+  trajectory:
+    - run_id: "run_001"
+      hypothesis: "H1"
+      metric_value: 19.055
+      delta: null
+      wall_time_min: 0.1
+      change_summary: "First complete six-stage event run; append-only resource reservation exposed artificial pipeline gaps."
+      timestamp: "2026-08-28T18:36:00Z"
+    - run_id: "run_002"
+      hypothesis: "H1"
+      metric_value: 9.99
+      delta: -9.065
+      wall_time_min: 0.1
+      change_summary: "Earliest-gap resource scheduling plus shared CVU calibration entered the locked tolerance."
+      timestamp: "2026-08-28T18:39:00Z"
+    - run_id: "run_003"
+      hypothesis: "H1"
+      metric_value: 6.5767
+      delta: -12.4783
+      wall_time_min: 0.2
+      change_summary: "Worst-case global CVU fit (108 ops/cycle), explicit DDR/TWU/CSU events, and final invariant-checked run."
+      timestamp: "2026-08-28T18:58:00Z"
 
 outer_loop:
-  cycle: 0
-  last_direction: null
-  last_reflection: "Bootstrap: implement the disclosed architecture first, then calibrate one global clock/efficiency model and test all six module targets."
+  cycle: 1
+  last_direction: conclude
+  last_reflection: "H1 passes all locked gates. H2 is supported with a compute-bound qualification: pipeline/SU improve latency and synchronization, while DRB primarily reduces traffic. H3 produces held-out predictions but lacks independent hardware truth, so it remains inconclusive."
 
 workspace:
   findings: "findings.md"
@@ -63,4 +84,3 @@ workspace:
   experiments_dir: "experiments/"
   to_human_dir: "to_human/"
   paper_dir: "paper/"
-

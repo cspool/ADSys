@@ -56,7 +56,7 @@ workload:
       intermediate_mib: 96.0
       output_mib: 39.1
       irregular_mib: 48.0
-      phase_pattern: [gsdu, cvu, dtdu, cvu, tcu]
+      phase_pattern: [gsdu, csu, cvu, dtdu, cvu, tcu]
       tpb_parallelism: 24
       provenance: "Paper work/parameter count; vector and gather work inferred for temporal alignment/fusion."
     - name: TrackFormer
@@ -124,4 +124,3 @@ workload:
       phase_pattern: [tcu, cvu, gsdu, tcu]
       held_out: true
       provenance: "Table-II work; public planning head; not used for Table-III calibration."
-

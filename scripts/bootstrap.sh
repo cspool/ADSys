@@ -16,7 +16,7 @@ fi
 
 cd "${PROJECT_DIR}"
 "${UV_BIN}" python install 3.11
-"${UV_BIN}" sync --python 3.11 --extra dev
+"${UV_BIN}" sync --python 3.11 --extra dev --link-mode copy
 
 mkdir -p "$(dirname -- "${UNIAD_DIR}")"
 if [ ! -d "${UNIAD_DIR}/.git" ]; then
@@ -31,4 +31,3 @@ mkdir -p artifacts
   --output "${PROJECT_DIR}/artifacts/uniad_source_manifest.json"
 
 echo "ADSys environment ready: ${PROJECT_DIR}/.venv"
-

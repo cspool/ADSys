@@ -7,7 +7,7 @@ test:
 	.venv/bin/pytest -q
 
 lint:
-	.venv/bin/ruff check src tests
+	.venv/bin/ruff check src tests scripts/export_representative_uniad_onnx.py
 
 simulate:
 	mkdir -p artifacts
@@ -24,7 +24,10 @@ paper: graph-artifacts
 	.venv/bin/adsys calibrate --output artifacts/calibration.json
 	.venv/bin/adsys evaluate --all-modes --output artifacts/paper_results.json
 	.venv/bin/adsys ablate --output artifacts/ablations.csv
+	.venv/bin/adsys simulate --mode m100-full --include-held-out --output artifacts/held_out_predictions.json
+	.venv/bin/adsys simulate --stage BEVFormer --mode m100-full --trace artifacts/bevformer_tpb_trace.jsonl --mapping artifacts/bevformer_mapping.json --output artifacts/bevformer_summary.json
 	.venv/bin/adsys report --results artifacts/paper_results.json --ablations artifacts/ablations.csv --output artifacts/report.html
+	.venv/bin/adsys report --results artifacts/paper_results.json --ablations artifacts/ablations.csv --output to_human/m100_uniad_reproduction.html
 	cp artifacts/paper_results.json experiments/h1_vertical_slice/results/summary.json
 
 clean:

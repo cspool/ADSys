@@ -191,6 +191,34 @@ class EventSimulator:
         )
         self._next_id += 1
         self.events.append(event)
+        if unit == "CCB_DMA":
+            self._mirror_event(event, "DDR", f"logical.ddr.{event.event_id}")
+        elif unit in {"HBSM_READ", "HBSM_WRITE"}:
+            self._mirror_event(event, "TWU", f"logical.twu.{event.event_id}")
+        return event
+
+    def _mirror_event(self, source: Event, unit: str, resource: str) -> Event:
+        """Expose two blocks occupied concurrently without adding latency."""
+
+        event = Event(
+            event_id=self._next_id,
+            stage=source.stage,
+            name=f"{source.name}.{unit.lower()}",
+            unit=unit,
+            resource=resource,
+            lane=source.lane,
+            start_cycle=source.start_cycle,
+            end_cycle=source.end_cycle,
+            ready_cycle=source.ready_cycle,
+            tile=source.tile,
+            phase=source.phase,
+            bytes=source.bytes,
+            operations=source.operations,
+            dependencies=source.dependencies,
+            metadata={**source.metadata, "mirrors_event": source.event_id},
+        )
+        self._next_id += 1
+        self.events.append(event)
         return event
 
     def _logical_wait_event(
@@ -495,11 +523,16 @@ class EventSimulator:
                 duration, operations, transfer_bytes = self._phase_duration(
                     phase, stage, tile_count
                 )
+                compute_resource = (
+                    f"cluster{tile.cluster:02d}.cpu"
+                    if phase.resource == "csu"
+                    else f"tpb{tile.tpb:02d}.{phase.resource}"
+                )
                 compute = self._event(
                     stage=stage.name,
                     name=f"{phase.resource}.p{phase.index}.tile{tile.index}",
                     unit=phase.resource.upper(),
-                    resource=f"tpb{tile.tpb:02d}.{phase.resource}",
+                    resource=compute_resource,
                     ready=compute_ready,
                     duration=duration,
                     tile=tile.index,
@@ -585,11 +618,13 @@ class EventSimulator:
             "GSDU": mapping.active_tpbs,
             "CSU": mapping.active_tpbs,
             "CCB_DMA": self.hardware.ccb_dma_engines,
+            "DDR": self.hardware.ccb_dma_engines,
             "MESH": self.hardware.active_clusters,
             "DRB": 1,
             "ICB": 1,
             "HBSM_READ": mapping.active_tpbs * self.hardware.hbsm_requester_ports,
             "HBSM_WRITE": mapping.active_tpbs * self.hardware.hbsm_requester_ports,
+            "TWU": mapping.active_tpbs * 3,
         }
         utilization = {
             unit: min(1.0, cycles / max(1, latency_cycles * lane_capacity.get(unit, 1)))
