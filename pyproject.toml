@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "adsys-m100"
+version = "0.1.0"
+description = "Open M100-style orchestrated-dataflow compiler and event simulator for UniAD"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "ADSys reproduction team" }]
+dependencies = [
+  "numpy>=1.26,<3",
+  "onnx>=1.16,<2",
+  "PyYAML>=6.0,<7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2,<9",
+  "pytest-cov>=5,<7",
+  "ruff>=0.6,<1",
+]
+
+[project.scripts]
+adsys = "adsys.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/adsys"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/adsys/report.py" = ["E501"]
+"tests/test_frontends.py" = ["E501"]

@@ -1,0 +1,24 @@
+source: "M100 paper arXiv:2604.17862v1, Table III"
+targets:
+  RegNet:
+    m100_ms: 13.10
+    thor_u_ms: 57.40
+  FPN:
+    m100_ms: 4.23
+    thor_u_ms: 5.10
+  BEVFormer:
+    m100_ms: 7.92
+    thor_u_ms: 32.83
+  TempFusion:
+    m100_ms: 4.47
+    thor_u_ms: 17.00
+  TrackFormer:
+    m100_ms: 1.27
+    thor_u_ms: 7.95
+  MapFormer:
+    m100_ms: 1.46
+    thor_u_ms: 6.14
+frame_rate:
+  m100_fps: 30.0
+  thor_u_fps: 7.9
+

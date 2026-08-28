@@ -1,0 +1,127 @@
+workload:
+  name: uniad-m100-paper-vertical-slice
+  source: "OpenDriveLab/UniAD v1.0.1 + M100 paper Table II"
+  source_revision: "7903eadbcf5a5592b90990c02ab9ff15ba332129"
+  sensors:
+    cameras: 6
+    height: 1024
+    width: 1536
+    channels: 3
+    dtype_bits: 8
+  active_clusters: 8
+  stages:
+    - name: RegNet
+      depends_on: []
+      tcu_gops: 1800.0
+      tcu_efficiency: 0.730
+      cvu_gops: 0.60
+      input_mib: 27.0
+      weight_mib: 55.0
+      intermediate_mib: 384.0
+      output_mib: 192.0
+      irregular_mib: 0.0
+      phase_pattern: [tcu, cvu, tcu]
+      provenance: "RegNet/FPN split calibrated under the Table-II combined 2381.6-GFLOP constraint; efficiency shared by both CNN stages."
+    - name: FPN
+      depends_on: [RegNet]
+      tcu_gops: 581.6
+      tcu_efficiency: 0.730
+      cvu_gops: 0.95
+      input_mib: 192.0
+      weight_mib: 12.0
+      intermediate_mib: 256.0
+      output_mib: 128.0
+      irregular_mib: 16.0
+      phase_pattern: [tcu, dtdu, cvu, tcu]
+      provenance: "RegNet/FPN split calibrated under the Table-II combined 2381.6-GFLOP constraint; efficiency shared by both CNN stages."
+    - name: BEVFormer
+      depends_on: [FPN]
+      tcu_gops: 1492.9
+      tcu_efficiency: 1.000
+      cvu_gops: 7.80
+      input_mib: 128.0
+      weight_mib: 171.2
+      intermediate_mib: 320.0
+      output_mib: 39.1
+      irregular_mib: 64.0
+      phase_pattern: [tcu, gsdu, cvu, tcu, cvu, tcu]
+      provenance: "Paper work/parameter count; extra vector/movement demand inferred from public BEVFormer structure."
+    - name: TempFusion
+      depends_on: [BEVFormer]
+      tcu_gops: 49.0
+      tcu_efficiency: 0.860
+      cvu_gops: 17.05
+      input_mib: 78.2
+      weight_mib: 0.4
+      intermediate_mib: 96.0
+      output_mib: 39.1
+      irregular_mib: 48.0
+      phase_pattern: [gsdu, cvu, dtdu, cvu, tcu]
+      tpb_parallelism: 24
+      provenance: "Paper work/parameter count; vector and gather work inferred for temporal alignment/fusion."
+    - name: TrackFormer
+      depends_on: [TempFusion]
+      tcu_gops: 97.17
+      tcu_efficiency: 0.900
+      cvu_gops: 4.72
+      input_mib: 39.1
+      weight_mib: 17.0
+      intermediate_mib: 72.0
+      output_mib: 3.5
+      irregular_mib: 12.0
+      phase_pattern: [tcu, cvu, gsdu, tcu, cvu]
+      tpb_parallelism: 28
+      provenance: "Paper work/parameter count; 900-query public configuration informs vector/gather demand."
+    - name: MapFormer
+      depends_on: [TempFusion]
+      tcu_gops: 105.94
+      tcu_efficiency: 0.880
+      cvu_gops: 5.42
+      input_mib: 39.1
+      weight_mib: 12.0
+      intermediate_mib: 80.0
+      output_mib: 4.0
+      irregular_mib: 14.0
+      phase_pattern: [tcu, cvu, gsdu, tcu, cvu]
+      tpb_parallelism: 28
+      provenance: "Paper work/parameter count; public map decoder structure informs vector/gather demand."
+    - name: MotionFormer
+      depends_on: [TrackFormer, MapFormer]
+      tcu_gops: 266.55
+      tcu_efficiency: 0.900
+      cvu_gops: 10.0
+      input_mib: 7.5
+      weight_mib: 45.2
+      intermediate_mib: 96.0
+      output_mib: 4.5
+      irregular_mib: 18.0
+      phase_pattern: [tcu, cvu, gsdu, tcu, cvu]
+      held_out: true
+      provenance: "Table-II work; public three-layer motion transformer; not used for Table-III calibration."
+    - name: OccFormer
+      depends_on: [MotionFormer]
+      tcu_gops: 687.62
+      tcu_efficiency: 0.800
+      cvu_gops: 16.0
+      input_mib: 43.6
+      weight_mib: 92.4
+      intermediate_mib: 192.0
+      output_mib: 30.5
+      irregular_mib: 20.0
+      phase_pattern: [tcu, cvu, tcu, dtdu, cvu]
+      held_out: true
+      provenance: "Table-II work; public occupancy decoder; not used for Table-III calibration."
+    - name: Planner
+      depends_on: [MotionFormer, OccFormer]
+      tcu_gops: 220.75
+      tcu_efficiency: 0.820
+      cvu_gops: 8.0
+      input_mib: 35.0
+      weight_mib: 7.0
+      intermediate_mib: 48.0
+      output_mib: 0.1
+      irregular_mib: 8.0
+      phase_pattern: [tcu, cvu, gsdu, tcu]
+      held_out: true
+      provenance: "Table-II work; public planning head; not used for Table-III calibration."
+

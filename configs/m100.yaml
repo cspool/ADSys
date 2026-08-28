@@ -1,0 +1,110 @@
+architecture:
+  name: m100-open-reconstruction
+  clock_ghz:
+    value: 1.44
+    provenance: calibrated
+    note: "Inferred from 1492.9 GFLOP / 7.92 ms and disclosed 8x64x4-dot TCU geometry."
+  clusters:
+    value: 14
+    provenance: disclosed
+  tpb_per_cluster:
+    value: 4
+    provenance: disclosed
+  active_clusters:
+    value: 8
+    provenance: disclosed
+    note: "Paper's UniAD allocation."
+  ccb_sram_mib:
+    value: 32
+    provenance: disclosed
+  ccb_dma_engines:
+    value: 2
+    provenance: disclosed
+  ddr_bandwidth_gbps:
+    value: 273
+    provenance: disclosed
+  mesh_bandwidth_gbps:
+    value: 256
+    provenance: disclosed
+  drb_bandwidth_gbps:
+    value: 256
+    provenance: disclosed
+  icb_bits_per_cycle:
+    value: 64
+    provenance: disclosed
+  instruction_bits:
+    value: 4096
+    provenance: inferred
+    note: "Paper says thousands of bits; 4096 is exposed for sensitivity analysis."
+  hbsm_mib_per_tpb:
+    value: 2
+    provenance: disclosed
+  hbsm_banks:
+    value: 32
+    provenance: disclosed
+  hbsm_bank_bytes_per_cycle:
+    value: 32
+    provenance: disclosed
+  hbsm_requester_ports:
+    value: 8
+    provenance: disclosed
+  hbsm_interleave_bytes:
+    value: 32
+    provenance: disclosed
+  hbsm_latency_cycles:
+    value: 20
+    provenance: disclosed
+  tcu_rows:
+    value: 8
+    provenance: disclosed
+  tcu_columns:
+    value: 64
+    provenance: disclosed
+  tcu_dot_width:
+    value: 4
+    provenance: disclosed
+  tcu_ops_per_cycle:
+    value: 4096
+    provenance: derived
+    note: "8*64*4 multiplications and additions per cycle."
+  tcu_startup_cycles:
+    value: 32
+    provenance: inferred
+  cvu_ops_per_cycle:
+    value: 112
+    provenance: calibrated
+    note: "One global effective mixed-pipeline throughput fitted jointly across TempFusion, TrackFormer, and MapFormer; not a claimed physical lane count."
+  cvu_startup_cycles:
+    value: 24
+    provenance: inferred
+  dtdu_bytes_per_cycle:
+    value: 128
+    provenance: inferred
+  gsdu_bytes_per_cycle:
+    value: 64
+    provenance: inferred
+  gsdu_startup_cycles:
+    value: 96
+    provenance: inferred
+  su_update_cycles:
+    value: 1
+    provenance: inferred
+  software_sync_cycles:
+    value: 384
+    provenance: inferred
+  barrier_cycles:
+    value: 1024
+    provenance: inferred
+  mesh_hop_cycles:
+    value: 8
+    provenance: inferred
+  drb_hop_cycles:
+    value: 4
+    provenance: inferred
+
+simulation:
+  mini_tensor_kib: 512
+  tiles_per_tpb_min: 4
+  max_tiles: 1024
+  bank_stride_bytes: 96
+  random_seed: 20260828
