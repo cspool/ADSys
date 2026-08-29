@@ -9,6 +9,7 @@ from typing import Any
 from .calibrate import calibrate_cvu
 from .compiler import ExecutionMode, compile_stage
 from .config import load_hardware
+from .cycle_evaluate import evaluate_cycle_model, simulate_cycle_stage
 from .evaluate import (
     DEFAULT_HARDWARE,
     DEFAULT_TARGETS,
@@ -119,6 +120,14 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate.add_argument("--targets", default=str(DEFAULT_TARGETS))
     evaluate.add_argument("--all-modes", action="store_true")
     evaluate.add_argument("--output")
+
+    cycle = subparsers.add_parser(
+        "cycle-sim", help="run the tick-accurate TPB microarchitecture model"
+    )
+    _common_paths(cycle)
+    cycle.add_argument("--stage")
+    cycle.add_argument("--targets", default=str(DEFAULT_TARGETS))
+    cycle.add_argument("--output")
 
     calibrate = subparsers.add_parser(
         "calibrate", help="fit one globally shared disclosed-gap parameter"
@@ -248,6 +257,17 @@ def main(argv: list[str] | None = None) -> int:
         report = run_paper_evaluation(args.hardware, args.workload, args.targets, args.all_modes)
         _emit(report, args.output)
         return 0 if report["pass"] else 2
+    if args.command == "cycle-sim":
+        hardware, simulation, _ = load_hardware(args.hardware)
+        workload = load_workload(args.workload)
+        if args.stage:
+            value = simulate_cycle_stage(args.stage, hardware, simulation, workload).to_dict()
+            status = 0
+        else:
+            value = evaluate_cycle_model(hardware, simulation, workload, targets_path=args.targets)
+            status = 0 if value["pass"] else 2
+        _emit(value, args.output)
+        return status
     if args.command == "calibrate":
         hardware, simulation, _ = load_hardware(args.hardware)
         workload = load_workload(args.workload)

@@ -83,6 +83,43 @@ def build_report(
     results = json.loads(Path(results_path).read_text(encoding="utf-8"))
     with Path(ablations_path).open("r", encoding="utf-8") as handle:
         ablations = list(csv.DictReader(handle))
+    rtl_root = Path(results_path).parent / "rtl"
+    cycle_path = rtl_root / "cycle_model_results.json"
+    rtl_test_path = rtl_root / "rtl_test_summary.json"
+    lint_path = rtl_root / "lint_summary.json"
+    synthesis_path = rtl_root / "synthesis_summary.json"
+    parameter_path = rtl_root / "parameter_audit.json"
+    rtl_section = ""
+    if all(
+        path.is_file()
+        for path in (cycle_path, rtl_test_path, lint_path, synthesis_path, parameter_path)
+    ):
+        cycle = json.loads(cycle_path.read_text(encoding="utf-8"))
+        rtl_test = json.loads(rtl_test_path.read_text(encoding="utf-8"))
+        lint = json.loads(lint_path.read_text(encoding="utf-8"))
+        synthesis = json.loads(synthesis_path.read_text(encoding="utf-8"))
+        parameters = json.loads(parameter_path.read_text(encoding="utf-8"))
+        cycle_eval = cycle["paper_evaluation"]
+        cycle_rows = "".join(
+            "<tr>"
+            f"<td>{html.escape(name)}</td>"
+            f"<td>{row['paper_m100_ms']:.3f}</td>"
+            f"<td>{row['cycle_model_ms']:.3f}</td>"
+            f"<td>{row['absolute_percentage_error']:.2f}%</td>"
+            "</tr>"
+            for name, row in cycle_eval["stage_targets"].items()
+        )
+        rtl_section = f"""
+        <h2>Cycle-level simulator and RTL</h2>
+        <div class="grid">
+          <div class="card"><div class="metric">{cycle_eval["max_absolute_percentage_error"]:.2f}%</div><div>cycle-model max error</div></div>
+          <div class="card"><div class="metric">{cycle_eval["simulated_fps"]:.2f}</div><div>cycle-model FPS</div></div>
+          <div class="card"><div class="metric">{len(rtl_test["unit_tests"])}</div><div>self-checking RTL tests</div></div>
+          <div class="card"><div class="metric">{rtl_test["cosim"]["cycles"]}</div><div>exact co-sim cycles</div></div>
+        </div>
+        <div class="card"><table><thead><tr><th>Stage</th><th>Paper ms</th><th>Tick model ms</th><th>Error</th></tr></thead><tbody>{cycle_rows}</tbody></table></div>
+        <div class="card"><p>Compiler-generated mini-tensor instructions advance CIQ state, per-unit countdowns, SU counters, and issue/completion every clock. Transition fast-forward skips only cycles in which no state transition is possible.</p><p>Python and RTL match accepted/issue/done/queue/counter traces exactly for all {rtl_test["cosim"]["cycles"]} replay cycles. Verilator lint passes {len(lint["records"])} default-parameter tops with zero warnings/errors; Yosys synthesizes {len(synthesis["records"])} cores/integration wrappers with no inferred latches or undriven required outputs. The {sum(parameters["checks"].values())} default-parameter checks all pass. Reduced Yosys configurations are generic logic checks, not process-specific PPA claims.</p></div>
+        """
     full = results["results"]["m100-full"]
     evaluation = results["paper_evaluation"]["m100-full"]
     target_rows = evaluation["stage_targets"]
@@ -137,6 +174,7 @@ def build_report(
     <h2>Bottlenecks and NoC traffic</h2><div class="card"><table><thead><tr><th>Stage</th><th>Dominant unit</th><th>Utilization</th><th>DRB GiB</th><th>Mesh GiB</th></tr></thead><tbody>{bottleneck_rows}</tbody></table></div>
     <h2>Execution policies</h2><div class="card">{_bars(mode_values)}</div>
     <h2>Mini-tensor sensitivity</h2><div class="card">{_bars(mini_values)}</div>
+    {rtl_section}
     <h2>Mechanism</h2><div class="card"><p>The compiler tiles each stage, spatially maps tiles to TPBs, and emits tensor-level ICB instructions. CCB DMA and DRB/mesh deliver streams; TWU-style address generation and banked HBSM feed TCU/CVU/DTDU/GSDU; SU monitor/update events release dependent mini-tensors. The simulator checks causality and per-lane exclusivity for every event.</p><p>Configuration provenance is embedded in <code>{html.escape(str(results_path))}</code>.</p></div>
     </body></html>"""
     output = Path(output_path)

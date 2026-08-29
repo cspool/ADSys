@@ -15,6 +15,7 @@ if [ -z "${UV_BIN}" ]; then
 fi
 
 cd "${PROJECT_DIR}"
+"${PROJECT_DIR}/scripts/bootstrap_rtl.sh"
 "${UV_BIN}" python install 3.11
 "${UV_BIN}" sync --python 3.11 --extra dev --link-mode copy
 
