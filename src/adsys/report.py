@@ -179,4 +179,5 @@ def build_report(
     </body></html>"""
     output = Path(output_path)
     output.parent.mkdir(parents=True, exist_ok=True)
+    document = "\n".join(line.rstrip() for line in document.splitlines()) + "\n"
     output.write_text(document, encoding="utf-8")

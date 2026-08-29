@@ -43,6 +43,7 @@ TOP_SOURCES = {
         "rtl/top/m100_npu_top.sv",
     ],
     "m100_cycle_system": [
+        "rtl/m100_pkg.sv",
         "rtl/su/sync_unit.sv",
         "rtl/twu/tensor_walker.sv",
         "rtl/hbsm/banked_hbsm.sv",
