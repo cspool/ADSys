@@ -1,7 +1,7 @@
 project:
   title: "ADSys: M100-style orchestrated dataflow for autonomous driving"
   question: "Can an open, source-level mini-tensor dataflow compiler and event simulator reproduce the published M100 UniAD latency values within 10% and explain the speedup mechanistically?"
-  status: concluded
+  status: active
   started: "2026-08-28"
   domain: "computer architecture and autonomous-driving inference"
 
@@ -43,6 +43,12 @@ hypotheses:
     motivation: "Separates calibration from prediction and guards against table-fitting."
     parent: null
     priority: medium
+  - id: H4
+    statement: "A synthesizable SystemVerilog reconstruction of M100 orchestration primitives can match the Python reference on instruction dispatch, synchronization, tensor walking, banked HBSM, tensor/vector execution, DMA, and cluster integration while preserving the existing <=10% performance gate."
+    status: active
+    motivation: "The revised goal explicitly requires RTL, which was absent from the completed compiler/simulator vertical slice."
+    parent: null
+    priority: high
 
 experiments:
   proxy_metric: "maximum absolute percentage error (MAPE-max) across the six M100 UniAD module latencies in Table III"
@@ -74,8 +80,8 @@ experiments:
 
 outer_loop:
   cycle: 1
-  last_direction: conclude
-  last_reflection: "H1 passes all locked gates. H2 is supported with a compute-bound qualification: pipeline/SU improve latency and synchronization, while DRB primarily reduces traffic. H3 produces held-out predictions but lacks independent hardware truth, so it remains inconclusive."
+  last_direction: deepen
+  last_reflection: "The revised objective adds RTL. Re-open the project and deepen the supported software model into a synthesizable, co-simulated SystemVerilog reconstruction without changing the locked performance calibration."
 
 workspace:
   findings: "findings.md"
