@@ -1,0 +1,340 @@
+{
+  "claims": {
+    "cycle_accurate_orchestration": true,
+    "official_m100_rtl": false,
+    "process_specific_ppa": false,
+    "target_informed_not_independent": true
+  },
+  "cycle_model": {
+    "critical_path": [
+      "RegNet",
+      "FPN",
+      "BEVFormer",
+      "TempFusion",
+      "MapFormer"
+    ],
+    "end_to_end_ms": 31.169602777777776,
+    "fps_absolute_percentage_error": 6.941797016092152,
+    "max_absolute_percentage_error": 7.557267884322684,
+    "mean_absolute_percentage_error": 2.408580655547234,
+    "paper_m100_fps": 30.0,
+    "simulated_fps": 32.082539104827646,
+    "stage_targets": {
+      "BEVFormer": {
+        "absolute_percentage_error": 0.1125666386083152,
+        "cycle_model_ms": 7.911084722222221,
+        "paper_m100_ms": 7.92,
+        "within_10_percent": true
+      },
+      "FPN": {
+        "absolute_percentage_error": 0.19171920147098379,
+        "cycle_model_ms": 4.221890277777778,
+        "paper_m100_ms": 4.23,
+        "within_10_percent": true
+      },
+      "MapFormer": {
+        "absolute_percentage_error": 7.557267884322684,
+        "cycle_model_ms": 1.3496638888888888,
+        "paper_m100_ms": 1.46,
+        "within_10_percent": true
+      },
+      "RegNet": {
+        "absolute_percentage_error": 0.2660199321458807,
+        "cycle_model_ms": 13.06515138888889,
+        "paper_m100_ms": 13.1,
+        "within_10_percent": true
+      },
+      "TempFusion": {
+        "absolute_percentage_error": 3.3962527964205846,
+        "cycle_model_ms": 4.6218125,
+        "paper_m100_ms": 4.47,
+        "within_10_percent": true
+      },
+      "TrackFormer": {
+        "absolute_percentage_error": 2.927657480314956,
+        "cycle_model_ms": 1.30718125,
+        "paper_m100_ms": 1.27,
+        "within_10_percent": true
+      }
+    }
+  },
+  "default_parameter_audit": {
+    "checks": {
+      "clusters_14": true,
+      "destination_mask_64bit": true,
+      "hbsm_2mib": true,
+      "hbsm_32_banks": true,
+      "hbsm_32byte_line": true,
+      "hbsm_8_requesters": true,
+      "icb_64bit_flit": true,
+      "instruction_256bit_open_encoding": true,
+      "tcu_4096_ops_per_cycle": true,
+      "tcu_8x64x4": true,
+      "tpbs_per_cluster_4": true
+    },
+    "disclosed_defaults": {
+      "clusters": 14,
+      "hbsm_banks": 32,
+      "hbsm_mib_per_tpb": 2,
+      "hbsm_requesters": 8,
+      "icb_bits_per_cycle": 64,
+      "tcu_geometry": [
+        8,
+        64,
+        4
+      ],
+      "tpbs_per_cluster": 4
+    },
+    "inferred_open_encoding_bits": 256,
+    "pass": true
+  },
+  "experiment": "H4 synthesizable M100 orchestration RTL reconstruction",
+  "pass": true,
+  "reference_lineage": {
+    "chipyard_commit": "b5d013190d637e634113cb5179f8c8885df1945a",
+    "chipyard_tag": "1.5.0",
+    "mlx_dev_commit": "21b359d06c4196808a5a2dc40a692478dce99a25"
+  },
+  "rtl_tests": {
+    "cosim": {
+      "cycles": 13,
+      "instructions": 6,
+      "mismatches": [],
+      "pass": true
+    },
+    "pass": true,
+    "unit_tests": [
+      "tb_sync_unit",
+      "tb_tensor_walker",
+      "tb_hbsm",
+      "tb_compute",
+      "tb_dma",
+      "tb_dispatcher",
+      "tb_interconnect",
+      "tb_mesh",
+      "tb_cluster",
+      "tb_cycle_system"
+    ]
+  },
+  "schema_version": 1,
+  "tools": {
+    "iverilog": "Icarus Verilog version 11.0 (stable) ()",
+    "verilator": "Verilator 4.034 2020-05-03 rev v4.034",
+    "yosys": "Yosys 0.9 (git sha1 1979e0b)"
+  },
+  "verilator_lint": {
+    "pass": true,
+    "records": [
+      {
+        "fatal_diagnostics": 0,
+        "returncode": 0,
+        "top": "sync_unit",
+        "warnings": 0
+      },
+      {
+        "fatal_diagnostics": 0,
+        "returncode": 0,
+        "top": "tensor_walker",
+        "warnings": 0
+      },
+      {
+        "fatal_diagnostics": 0,
+        "returncode": 0,
+        "top": "banked_hbsm",
+        "warnings": 0
+      },
+      {
+        "fatal_diagnostics": 0,
+        "returncode": 0,
+        "top": "tcu_dot_array",
+        "warnings": 0
+      },
+      {
+        "fatal_diagnostics": 0,
+        "returncode": 0,
+        "top": "configurable_vector_unit",
+        "warnings": 0
+      },
+      {
+        "fatal_diagnostics": 0,
+        "returncode": 0,
+        "top": "dma_engine",
+        "warnings": 0
+      },
+      {
+        "fatal_diagnostics": 0,
+        "returncode": 0,
+        "top": "instruction_dispatcher",
+        "warnings": 0
+      },
+      {
+        "fatal_diagnostics": 0,
+        "returncode": 0,
+        "top": "drb_broadcast",
+        "warnings": 0
+      },
+      {
+        "fatal_diagnostics": 0,
+        "returncode": 0,
+        "top": "mesh_crossbar",
+        "warnings": 0
+      },
+      {
+        "fatal_diagnostics": 0,
+        "returncode": 0,
+        "top": "ccb_control",
+        "warnings": 0
+      },
+      {
+        "fatal_diagnostics": 0,
+        "returncode": 0,
+        "top": "tpb_cluster",
+        "warnings": 0
+      },
+      {
+        "fatal_diagnostics": 0,
+        "returncode": 0,
+        "top": "m100_npu_top",
+        "warnings": 0
+      },
+      {
+        "fatal_diagnostics": 0,
+        "returncode": 0,
+        "top": "m100_cycle_system",
+        "warnings": 0
+      }
+    ]
+  },
+  "yosys_synthesis": {
+    "pass": true,
+    "records": [
+      {
+        "cells": 2483,
+        "inferred_latch": false,
+        "parameters": {},
+        "returncode": 0,
+        "top": "sync_unit",
+        "undriven_required_output": false
+      },
+      {
+        "cells": 155,
+        "inferred_latch": false,
+        "parameters": {},
+        "returncode": 0,
+        "top": "tensor_walker",
+        "undriven_required_output": false
+      },
+      {
+        "cells": 10415,
+        "inferred_latch": false,
+        "parameters": {
+          "BANKS": 4,
+          "DATA_W": 32,
+          "REQUESTERS": 2,
+          "TOTAL_BYTES": 256
+        },
+        "returncode": 0,
+        "top": "banked_hbsm",
+        "undriven_required_output": false
+      },
+      {
+        "cells": 93,
+        "inferred_latch": false,
+        "parameters": {
+          "COLS": 4,
+          "DOT": 4,
+          "ROWS": 2
+        },
+        "returncode": 0,
+        "top": "tcu_dot_array",
+        "undriven_required_output": false
+      },
+      {
+        "cells": 75,
+        "inferred_latch": false,
+        "parameters": {
+          "LANES": 4
+        },
+        "returncode": 0,
+        "top": "configurable_vector_unit",
+        "undriven_required_output": false
+      },
+      {
+        "cells": 68,
+        "inferred_latch": false,
+        "parameters": {
+          "DATA_W": 32
+        },
+        "returncode": 0,
+        "top": "dma_engine",
+        "undriven_required_output": false
+      },
+      {
+        "cells": 175,
+        "inferred_latch": false,
+        "parameters": {
+          "COUNTERS": 8,
+          "DEPTH": 8
+        },
+        "returncode": 0,
+        "top": "instruction_dispatcher",
+        "undriven_required_output": false
+      },
+      {
+        "cells": 29,
+        "inferred_latch": false,
+        "parameters": {
+          "DATA_W": 32,
+          "TARGETS": 4
+        },
+        "returncode": 0,
+        "top": "drb_broadcast",
+        "undriven_required_output": false
+      },
+      {
+        "cells": 236,
+        "inferred_latch": false,
+        "parameters": {
+          "DATA_W": 32,
+          "PORTS": 4
+        },
+        "returncode": 0,
+        "top": "mesh_crossbar",
+        "undriven_required_output": false
+      },
+      {
+        "cells": 36,
+        "inferred_latch": false,
+        "parameters": {
+          "CLUSTERS": 2
+        },
+        "returncode": 0,
+        "top": "ccb_control",
+        "undriven_required_output": false
+      },
+      {
+        "cells": 430,
+        "inferred_latch": false,
+        "parameters": {
+          "COUNTERS": 4,
+          "QUEUE_DEPTH": 2
+        },
+        "returncode": 0,
+        "top": "tpb_orchestrator",
+        "undriven_required_output": false
+      },
+      {
+        "cells": 922,
+        "inferred_latch": false,
+        "parameters": {
+          "COUNTERS": 4,
+          "QUEUE_DEPTH": 2,
+          "TPBS": 2
+        },
+        "returncode": 0,
+        "top": "orchestration_cluster_wrapper",
+        "undriven_required_output": false
+      }
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 project:
   title: "ADSys: M100-style orchestrated dataflow for autonomous driving"
-  question: "Can an open, source-level mini-tensor dataflow compiler and event simulator reproduce the published M100 UniAD latency values within 10% and explain the speedup mechanistically?"
-  status: active
+  question: "Can open compiler, event/cycle simulators, and synthesizable RTL reconstruct M100 mini-tensor orchestration, reproduce published UniAD latency within 10%, and explain the mechanism?"
+  status: concluded
   started: "2026-08-28"
   domain: "computer architecture and autonomous-driving inference"
 
@@ -45,7 +45,7 @@ hypotheses:
     priority: medium
   - id: H4
     statement: "A synthesizable SystemVerilog reconstruction of M100 orchestration primitives can match the Python reference on instruction dispatch, synchronization, tensor walking, banked HBSM, tensor/vector execution, DMA, and cluster integration while preserving the existing <=10% performance gate."
-    status: active
+    status: supported
     motivation: "The revised goal explicitly requires RTL, which was absent from the completed compiler/simulator vertical slice."
     parent: null
     priority: high
@@ -54,7 +54,7 @@ experiments:
   proxy_metric: "maximum absolute percentage error (MAPE-max) across the six M100 UniAD module latencies in Table III"
   baseline_value: 19.055
   best_value: 6.5767
-  total_runs: 57
+  total_runs: 68
   trajectory:
     - run_id: "run_001"
       hypothesis: "H1"
@@ -77,11 +77,18 @@ experiments:
       wall_time_min: 0.2
       change_summary: "Worst-case global CVU fit (108 ops/cycle), explicit DDR/TWU/CSU events, and final invariant-checked run."
       timestamp: "2026-08-28T18:58:00Z"
+    - run_id: "run_004"
+      hypothesis: "H4"
+      metric_value: 7.5573
+      delta: -11.4977
+      wall_time_min: 4.0
+      change_summary: "Tick-accurate mini-tensor replay plus synthesizable RTL; 10 self-checks, exact 13-cycle co-sim, 13 lint tops, and 12 synthesis tops pass."
+      timestamp: "2026-08-29T03:54:00Z"
 
 outer_loop:
-  cycle: 1
-  last_direction: deepen
-  last_reflection: "The revised objective adds RTL. Re-open the project and deepen the supported software model into a synthesizable, co-simulated SystemVerilog reconstruction without changing the locked performance calibration."
+  cycle: 2
+  last_direction: conclude
+  last_reflection: "H4 passes: the tick model remains within 7.56% of all stage targets; RTL unit/system tests, exact cycle co-simulation, default-scale lint, reduced-configuration synthesis, and parameter audits all pass without changing H1 calibration."
 
 workspace:
   findings: "findings.md"

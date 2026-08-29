@@ -52,6 +52,9 @@
 - `src/adsys/graph_profile.py`：按 ONNX node scope 提取 RegNet、FPN、BEVFormer、TempFusion、TrackFormer、MapFormer 子图。
 - `src/adsys/compiler.py`：mini-tensor 分解、双缓冲、space-time mapping、TPB tensor instruction 与 SU counter 降低。
 - `src/adsys/simulator.py`：带因果和资源互斥检查的离散事件模拟；覆盖 CCB、DDR/DMA、cluster 共享 CPU/CSU、TCU、CVU、DTDU、GSDU、SU、TWU/HBSM、Mesh、DRB、ICB。
+- `src/adsys/cycle_model.py`：逐拍推进 CIQ、功能单元 remaining cycle、SU counter、issue/done；只在不可能发生状态变化时做保持周期号不变的 transition fast-forward。
+- `src/adsys/rtl_bridge.py`：把 mini-tensor mapping 降低为开放 256-bit RTL 指令，按 64-bit ICB 四拍发送。
+- `rtl/`：可综合 SystemVerilog，包括 SU、TWU、HBSM、TCU、CVU、DMA、loosely ordered CIQ、共享 CSU、DRB、Mesh、ICB、TPB/cluster、CCB、14-cluster NPU 和完整周期系统顶层。
 - `configs/`：公开值、推导值、推测值和校准值均带 provenance；论文目标延迟与仿真输入分文件保存。
 - `scripts/bootstrap.sh`：自动安装 uv/Python 3.11、依赖，并固定 UniAD v1.0.1 commit `7903eadbcf5a5592b90990c02ab9ff15ba332129`。
 
@@ -70,7 +73,31 @@
 | TrackFormer | 1.27 ms | 1.318 ms | 3.78% |
 | MapFormer | 1.46 ms | 1.386 ms | 5.07% |
 
-六阶段最大误差 6.58%，平均误差 3.66%；端到端为 31.97 ms / 31.28 FPS，相对论文 30 FPS 的误差为 4.26%，满足 10% 目标。测试共 13 项，覆盖前端、TWU/HBSM、编译映射、四执行模式、事件因果/资源互斥与论文误差门限。
+六阶段最大误差 6.58%，平均误差 3.66%；端到端为 31.97 ms / 31.28 FPS，相对论文 30 FPS 的误差为 4.26%，满足 10% 目标。Python 测试共 16 项，覆盖前端、TWU/HBSM、编译映射、四执行模式、事件因果/资源互斥、周期模型与论文误差门限。
+
+### 周期级模拟结果
+
+周期级模型不读取事件模拟结果侧 latency，而是执行编译器生成的每个 mini-tensor 指令并逐拍推进硬件状态：
+
+| 阶段 | 论文 M100 | 周期模型 | 绝对百分比误差 |
+|---|---:|---:|---:|
+| RegNet | 13.10 ms | 13.065 ms | 0.27% |
+| FPN | 4.23 ms | 4.222 ms | 0.19% |
+| BEVFormer | 7.92 ms | 7.911 ms | 0.11% |
+| TempFusion | 4.47 ms | 4.622 ms | 3.40% |
+| TrackFormer | 1.27 ms | 1.307 ms | 2.93% |
+| MapFormer | 1.46 ms | 1.350 ms | 7.56% |
+
+周期模型最大/平均误差为 7.56%/2.41%，临界路径为 31.17 ms / 32.08 FPS，相对论文 FPS 误差 6.94%，同样满足 10% 门槛。
+
+### RTL 验收
+
+- 10 个 Icarus 自检 testbench 全部通过：SU、TWU、HBSM、TCU/CVU、四模式 DMA、dispatcher、ICB/DRB、Mesh、cluster、完整 CCB→ICB→NPU 系统。
+- Python 参考与 RTL 在 6 条依赖指令、13 个周期内的 accepted、issue、done、queue count、六个 SU counter 逐拍零差异，并输出 VCD。
+- Verilator `-Wall` 对 13 个默认参数顶层零 warning、零 error；包括 14×4 NPU 和完整周期系统。
+- Yosys 对 12 个核心/集成 wrapper 综合通过，无 latch、无必需输出悬空。综合使用缩小参数，只用于可综合性与通用逻辑统计，不声称 M100 工艺 PPA。
+- 11 项默认参数审计全部通过：14×4 TPB、每 TPB 2 MiB/32-bank/8-requester HBSM、32-byte interleave、8×64×4-dot TCU、64-bit ICB。
+- 参考了本机 Chipyard 1.5.0 的逐拍 Verilator harness/计数器/timeout 组织，以及 `cspool/MLX_dev` commit `21b359d...` 的 cycle physicalization、双模拟器一致性和综合审计方法；未复制其 RTL。
 
 ### 机制与实验结论
 
@@ -80,4 +107,4 @@
 - 52 个消融点覆盖 mini-tensor、active cluster、SU、DRB、HBSM 容量/bank、TPB/CCB DMA、Mesh/DRB 和 DDR 带宽。
 - 未用于 Table III 校准的 MotionFormer、OccFormer、Planner 预测值为 2.20、5.00、2.02 ms；九阶段预测为 41.19 ms / 24.28 FPS。由于论文没有对应真值，这些结果只标为预测。
 
-完整可视化见 `to_human/m100_uniad_reproduction.html`；确认性结果、探索性消融和证据边界见 `experiments/h1_vertical_slice/analysis.md`。大体积 event trace 和所有可再生产物由 `make paper` 写入 `artifacts/`。
+完整可视化见 `to_human/m100_uniad_reproduction.html`；软件性能分析见 `experiments/h1_vertical_slice/analysis.md`，周期/RTL 验收见 `experiments/h4_rtl_reconstruction/analysis.md`。大体积 event/VCD trace 和所有可再生产物由 `make paper` 写入 `artifacts/`。
